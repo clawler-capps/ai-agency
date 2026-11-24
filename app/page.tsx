@@ -129,24 +129,17 @@ const notForYou = [
 
 // ── Testimonials: real quotes, anonymized under NDA ───────────────────────────
 // Verbatim from recorded calls, filler words trimmed. Role titles only, never names or
-// the company. Sources and permission status (AI-OS/agency/references/testimonials.md):
-//   1. John, 2026-08-17 call. Cleared on the call.
-//   2. Dan, 2026-07-17 call (Certarus/Dan/Call Transcripts). Permission not yet recorded.
-//   3. James, 2026-07-17 session 1 (Certarus/James/Call Transcripts). Permission not yet recorded.
-//   4. Abdul, AI Build Hour 2026-11-12 transcript, 11:48. Permission not yet recorded.
-// TODO(tyler): get a yes from Dan, James and Abdul, and confirm each title.
+// the company. Sources (AI-OS/agency/references/testimonials.md), all cleared for
+// anonymous, role-only use per Tyler on 2026-11-24:
+//   1. John, 2026-08-17 call.
+//   2. James, 2026-07-17 session 1 (Certarus/James/Call Transcripts).
+//   3. Abdul, AI Build Hour 2026-11-12 transcript, 11:48.
 const testimonials = [
   {
     quote:
       "This has been hugely helpful for me. I couldn't have done this without these conversations. Never ever. I would still be banging around in the dark trying to find the lighter.",
     role: "Utility & Gas Markets lead",
     company: "25 years in the industry, North American energy company",
-  },
-  {
-    quote:
-      "Our team presented off the dashboard and people were texting my point of contact, like, this is crazy. They took the tool and right afterwards they were using it to go sell.",
-    role: "VP, Growth & Strategy",
-    company: "Publicly traded energy company",
   },
   {
     quote:
