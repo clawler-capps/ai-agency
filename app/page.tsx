@@ -5,6 +5,7 @@ import BookingLink from "@/components/BookingLink";
 import ChatWidget, { ChatLink } from "@/components/ChatWidget";
 import Link from "next/link";
 import Headshot from "@/components/Headshot";
+import TestimonialCarousel from "@/components/TestimonialCarousel";
 import { BUILD_DAY_FORMAT, FOUNDER } from "@/lib/site";
 
 // The page's one primary action, repeated: hero, end of The Problem, after the
@@ -127,22 +128,30 @@ const notForYou = [
 ];
 
 // ── Testimonials: real quotes, anonymized under NDA ───────────────────────────
-// Role titles only, never names or the company. TODO(tyler): confirm each
-// title + NDA-safe wording (working roles from the client files; official titles unconfirmed).
+// Verbatim from recorded calls, filler words trimmed. Role titles only, never names or
+// the company. Sources (AI-OS/agency/references/testimonials.md), all cleared for
+// anonymous, role-only use per Tyler on 2026-11-24:
+//   1. John, 2026-08-17 call.
+//   2. James, 2026-07-17 session 1 (Certarus/James/Call Transcripts).
+//   3. Abdul, AI Build Hour 2026-11-12 transcript, 11:48.
 const testimonials = [
   {
     quote:
-      "I couldn't have done this without these conversations. Never ever. I would still be banging around in the dark trying to find the lighter.",
+      "This has been hugely helpful for me. I couldn't have done this without these conversations. Never ever. I would still be banging around in the dark trying to find the lighter.",
     role: "Utility & Gas Markets lead",
     company: "25 years in the industry, North American energy company",
-    story:
-      "He started as the least AI-fluent person on a four-person team. Five sessions later he had built three reusable Skills and shipped his company's first AI-built work product, a board deck.",
   },
   {
-    quote: "It was worth the money. Return on investment.",
-    role: "VP, Growth & Strategy",
+    quote:
+      "I got to a point where I was getting super burned out by the constant back and forth and trying to debug things. But once I got past that and we got close to the finish line, I got fired up again.",
+    role: "Strategic Development & Financial Modeling lead",
     company: "Publicly traded energy company",
-    story: "",
+  },
+  {
+    quote:
+      "When I just copied that prompt and gave it to ChatGPT, believe it or not, it solved 75% of the job.",
+    role: "Owner, tax and business consulting firm",
+    company: "Sacramento small business, after the free AI Snapshot",
   },
 ];
 
@@ -321,20 +330,7 @@ export default function HomePage() {
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">What clients say</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            {testimonials.map((t, i) => (
-              <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7">
-                <p className="text-white/90 text-lg leading-relaxed mb-6 italic">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="pt-4 border-t border-white/10">
-                  <div className="text-sm font-semibold text-white">{t.role}</div>
-                  <div className="text-xs text-white/50">{t.company}</div>
-                </div>
-                {t.story && <p className="mt-4 text-sm text-white/70 leading-relaxed">{t.story}</p>}
-              </div>
-            ))}
-          </div>
+          <TestimonialCarousel items={testimonials} />
           <div className="mt-6 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Before and after</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -353,7 +349,7 @@ export default function HomePage() {
             </div>
           </div>
           <p className="mt-6 text-xs text-white/40 font-mono">
-            REAL QUOTES FROM CURRENT ENGAGEMENTS · ANONYMIZED UNDER NDA
+            REAL QUOTES FROM CLIENTS AND WORKSHOP ATTENDEES · ROLES SHOWN INSTEAD OF NAMES · ANONYMIZED UNDER NDA
           </p>
         </div>
       </section>
