@@ -16,13 +16,13 @@ export default function Footer() {
               AI consulting for Sacramento and beyond. We coach your people to use AI well
               and build systems with a human check, measured in hours you get back.
             </p>
-            <p className="mt-4 text-xs font-mono text-white/40 tracking-wider">
+            <p className="mt-4 text-xs font-mono text-white/50 tracking-wider">
               SACRAMENTO, CA
             </p>
           </div>
 
           <div>
-            <h3 className="font-mono text-xs tracking-widest uppercase text-white/40 mb-4">
+            <h3 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
               Services
             </h3>
             <ul className="space-y-2">
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs tracking-widest uppercase text-white/40 mb-4">
+            <h3 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
               Get Started
             </h3>
             <ul className="space-y-2">
@@ -90,10 +90,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-white/30 font-mono">
+          <p className="text-xs text-white/50 font-mono">
             © {new Date().getFullYear()} Tyler Capps / Sacramento AI Agency. All rights reserved.
           </p>
-          <p className="text-xs text-white/30 font-mono">
+          <p className="text-xs text-white/50 font-mono">
             <Link href="/trust#privacy" className="hover:text-white/60">PRIVACY</Link>
             {" · "}
             <Link href="/trust#terms" className="hover:text-white/60">TERMS</Link>

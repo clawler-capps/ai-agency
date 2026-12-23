@@ -28,8 +28,8 @@ const steps = [
     description:
       "What you build keeps saving time every week without more work from you.",
     outcome: "It becomes how your whole team works.",
-    color: "text-accent border-accent/30 bg-accent/light",
-    labelColor: "text-accent",
+    color: "text-accent-ink border-accent/30 bg-accent/light",
+    labelColor: "text-accent-ink",
   },
 ];
 
@@ -55,7 +55,7 @@ const layers = [
     title: "Systems",
     description: "The repetitive parts run on a schedule, without you starting them.",
     color: "border-accent/30 bg-accent/light",
-    labelColor: "text-accent",
+    labelColor: "text-accent-ink",
   },
 ];
 

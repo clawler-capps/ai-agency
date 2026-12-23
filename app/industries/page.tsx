@@ -110,7 +110,7 @@ export default function IndustriesPage() {
           </h1>
           <p className="text-lg text-muted max-w-2xl leading-relaxed">
             The problem and what we&apos;d build first, then{" "}
-            <a href="#examples" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">real examples by role</a>.
+            <a href="#examples" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">real examples by role</a>.
             Every build starts with the work you already do by hand.
           </p>
           <nav className="mt-6 flex flex-wrap gap-2">
@@ -132,11 +132,11 @@ export default function IndustriesPage() {
             </h2>
             <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="card p-5">
-                <p className="text-xs font-mono font-bold text-accent mb-2">THE PROBLEM</p>
+                <p className="text-xs font-mono font-bold text-accent-ink mb-2">THE PROBLEM</p>
                 <p className="text-sm text-ink/80 leading-relaxed">{ind.problem}</p>
               </div>
               <div className="card p-5">
-                <p className="text-xs font-mono font-bold text-accent mb-2">WHAT WE&apos;D BUILD</p>
+                <p className="text-xs font-mono font-bold text-accent-ink mb-2">WHAT WE&apos;D BUILD</p>
                 <ul className="space-y-2">
                   {ind.build.map((b) => (
                     <li key={b} className="flex items-start gap-2 text-sm text-ink/80">
@@ -149,7 +149,7 @@ export default function IndustriesPage() {
             {ind.id === "healthcare" || ind.id === "professional-services" ? (
               <p data-rise className="mt-4 text-sm text-muted">
                 Worried about patient or client data?{" "}
-                <Link href="/trust#data" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+                <Link href="/trust#data" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
                   See how we handle it →
                 </Link>
               </p>
@@ -176,7 +176,7 @@ export default function IndustriesPage() {
               <div key={r.role} className="card p-5">
                 <p className="font-bold text-ink mb-2">{r.role}</p>
                 <p className="text-sm text-ink/80 leading-relaxed mb-3">{r.built}</p>
-                <p className="text-sm font-semibold text-accent">{r.result}</p>
+                <p className="text-sm font-semibold text-accent-ink">{r.result}</p>
               </div>
             ))}
           </div>

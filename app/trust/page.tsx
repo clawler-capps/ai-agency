@@ -74,7 +74,7 @@ export default function TrustPage() {
               ["#privacy", "Privacy policy"],
               ["#terms", "Terms"],
             ].map(([href, label]) => (
-              <a key={href} href={href} className="text-ink underline underline-offset-4 hover:text-accent">
+              <a key={href} href={href} className="text-ink underline underline-offset-4 hover:text-accent-ink">
                 {label}
               </a>
             ))}
@@ -89,7 +89,7 @@ export default function TrustPage() {
           <ul data-rise-group className="space-y-3">
             {dataRules.map((r) => (
               <li key={r} className="flex items-start gap-3 text-ink/80">
-                <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
+                <span className="text-accent-ink font-bold mt-0.5 shrink-0">✓</span>
                 <span className="leading-relaxed">{r}</span>
               </li>
             ))}
@@ -225,7 +225,7 @@ export default function TrustPage() {
               <p>
                 $997 for the owner. If your Leverage Map doesn&apos;t identify at least 10× the
                 fee in annual value, you get your money back, as described on our{" "}
-                <Link href="/pricing#assess" className="underline underline-offset-2 hover:text-accent">pricing page</Link>.
+                <Link href="/pricing#assess" className="underline underline-offset-2 hover:text-accent-ink">pricing page</Link>.
                 Full refund terms are in your engagement agreement.
               </p>
             </div>

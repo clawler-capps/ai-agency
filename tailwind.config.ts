@@ -14,7 +14,10 @@ const config: Config = {
         cream: "#faf8f3",
         accent: {
           DEFAULT: "#e85d26",
-          hover: "#d4501f",
+          // Lighter on hover: the label on an orange fill is ink.
+          hover: "#f07440",
+          // Orange text under 24px on light backgrounds.
+          ink: "#b8430f",
           light: "#e85d261a",
         },
         green: {
@@ -35,7 +38,7 @@ const config: Config = {
           light: "#8b5cf61a",
           border: "#8b5cf640",
         },
-        muted: "#7c7a75",
+        muted: "#5f5d58",
         border: "#ddd9d0",
       },
       fontFamily: {

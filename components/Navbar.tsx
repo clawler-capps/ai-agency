@@ -32,7 +32,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <Link href="/" data-curtain="Home" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span className="text-base sm:text-xl font-bold text-ink tracking-tight">Sacramento</span>
-            <span className="text-base sm:text-xl font-bold text-accent tracking-tight">AI</span>
+            <span className="text-base sm:text-xl font-bold text-accent-ink tracking-tight">AI</span>
             <span className="text-base sm:text-xl font-bold text-ink tracking-tight">Agency</span>
           </Link>
 

@@ -114,7 +114,7 @@ export default function ContactForm() {
       <div className="card p-6 sm:p-8 space-y-5">
         <div>
           <label className="block text-sm font-semibold text-ink mb-1.5">
-            Name <span className="text-accent">*</span>
+            Name <span className="text-accent-ink">*</span>
           </label>
           <input
             type="text"
@@ -129,7 +129,7 @@ export default function ContactForm() {
 
         <div>
           <label className="block text-sm font-semibold text-ink mb-1.5">
-            Email <span className="text-accent">*</span>
+            Email <span className="text-accent-ink">*</span>
           </label>
           <input
             type="email"
@@ -162,7 +162,7 @@ export default function ContactForm() {
 
         <div>
           <label className="block text-sm font-semibold text-ink mb-1.5">
-            How can we help? <span className="text-accent">*</span>
+            How can we help? <span className="text-accent-ink">*</span>
           </label>
           <textarea
             value={form.question}
@@ -205,7 +205,7 @@ export default function ContactForm() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-accent/30 bg-accent/light px-4 py-3 text-sm text-accent font-medium">
+        <div className="rounded-xl border border-accent/30 bg-accent/light px-4 py-3 text-sm text-accent-ink font-medium">
           {error}
         </div>
       )}

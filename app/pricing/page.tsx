@@ -35,7 +35,7 @@ const planSections = [
     description:
       "Each recommendation comes with two paths, a polished build or a version that runs on tools you already pay for, plus three numbers: hours it saves, what it costs to run, what it nets you per year.",
     color: "border-accent/30 bg-accent/light",
-    labelColor: "text-accent",
+    labelColor: "text-accent-ink",
   },
   {
     number: "04",
@@ -71,7 +71,7 @@ const threeSs = [
     outcome:
       "The repetitive parts run on their own, starting with the hours your Leverage Map flagged as worth the most.",
     color: "border-accent/30 bg-accent/light",
-    labelColor: "text-accent",
+    labelColor: "text-accent-ink",
   },
 ];
 
@@ -319,7 +319,7 @@ export default function PricingPage() {
       <section id="build-day" data-section="Build Day" className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/light border border-accent/30 text-accent text-xs font-mono font-bold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/light border border-accent/30 text-accent-ink text-xs font-mono font-bold mb-4">
               Deploy
             </div>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
@@ -335,7 +335,7 @@ export default function PricingPage() {
           <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
             {buildDayStack.map((item, i) => (
               <div key={i} className="card-hover p-6">
-                <div className="text-xs font-mono font-bold text-accent mb-3">
+                <div className="text-xs font-mono font-bold text-accent-ink mb-3">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <h3 className="font-bold text-ink mb-2">{item.title}</h3>
@@ -363,14 +363,14 @@ export default function PricingPage() {
                 }
               >
                 {tier.featured && (
-                  <div className="inline-flex px-2.5 py-1 rounded-md bg-accent text-white text-xs font-mono font-bold mb-3">
+                  <div className="inline-flex px-2.5 py-1 rounded-md bg-accent text-ink text-xs font-mono font-bold mb-3">
                     The Flagship
                   </div>
                 )}
                 <h3 className="font-bold text-ink">{tier.name}</h3>
                 <p className="text-sm text-muted leading-relaxed mt-2">{tier.format}</p>
                 <p className="text-xs text-muted font-mono mt-2">{tier.reach}</p>
-                <p className="text-sm text-accent font-semibold mt-3">{tier.value}</p>
+                <p className="text-sm text-accent-ink font-semibold mt-3">{tier.value}</p>
               </div>
             ))}
           </div>

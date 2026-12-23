@@ -17,7 +17,7 @@ export default function PreCallPage() {
         <header className="text-center mb-10">
           <div className="mb-6 flex items-center justify-center gap-2">
             <span className="text-xl font-bold text-ink tracking-tight">Sacramento</span>
-            <span className="text-xl font-bold text-accent tracking-tight">AI</span>
+            <span className="text-xl font-bold text-accent-ink tracking-tight">AI</span>
             <span className="text-xl font-bold text-ink tracking-tight">Agency</span>
           </div>
           <p className="eyebrow mb-4">Before we talk</p>

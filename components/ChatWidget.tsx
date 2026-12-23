@@ -78,7 +78,7 @@ export function ChatLink({
     <button
       type="button"
       onClick={() => getApi()?.openWidget?.()}
-      className={`${asButton ? "btn-secondary" : "font-semibold underline underline-offset-4 hover:text-accent transition-colors"} ${ready ? "" : "invisible"} ${className}`}
+      className={`${asButton ? "btn-secondary" : "font-semibold underline underline-offset-4 hover:text-accent-ink transition-colors"} ${ready ? "" : "invisible"} ${className}`}
     >
       {children}
     </button>

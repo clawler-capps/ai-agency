@@ -217,7 +217,7 @@ export default function HomePage() {
       <section id="problem" data-section="The problem" className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
-            <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
+            <p className="font-mono text-xs tracking-widest uppercase text-white/50 mb-3">
               The Problem
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-balance max-w-3xl">
@@ -274,7 +274,7 @@ export default function HomePage() {
             <p className="text-base sm:text-lg text-muted leading-relaxed">
               Now I find the busywork eating your week, hand it to AI, and coach your team to
               run it themselves.{" "}
-              <Link href="/about" data-grow="headshot" className="font-semibold text-ink underline underline-offset-4 hover:text-accent whitespace-nowrap">
+              <Link href="/about" data-grow="headshot" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink whitespace-nowrap">
                 More about Tyler →
               </Link>
             </p>
@@ -316,7 +316,7 @@ export default function HomePage() {
             Current engagements include an embedded partnership with a division of a
             publicly traded company, run under NDA, with a compliance review on
             everything executives see.{" "}
-            <Link href="/case-study/energy" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+            <Link href="/case-study/energy" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
               Download the 2-page case summary →
             </Link>
           </p>
@@ -327,7 +327,7 @@ export default function HomePage() {
       <section id="results" data-section="What clients say" className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
-            <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
+            <p className="font-mono text-xs tracking-widest uppercase text-white/50 mb-3">
               Client Results
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">What clients say</h2>
@@ -340,11 +340,11 @@ export default function HomePage() {
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Before and after</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <p className="text-xs font-mono text-white/40 uppercase mb-1">Before</p>
+                <p className="text-xs font-mono text-white/50 uppercase mb-1">Before</p>
                 <p className="text-white/80 leading-relaxed">{beforeAfter.before}</p>
               </div>
               <div>
-                <p className="text-xs font-mono text-white/40 uppercase mb-1">After</p>
+                <p className="text-xs font-mono text-white/50 uppercase mb-1">After</p>
                 <p className="text-white/80 leading-relaxed">{beforeAfter.after}</p>
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function HomePage() {
               <div className="text-xs text-white/50">{beforeAfter.company}</div>
             </div>
           </div>
-          <p data-rise className="mt-6 text-xs text-white/40 font-mono">
+          <p data-rise className="mt-6 text-xs text-white/50 font-mono">
             REAL QUOTES FROM CLIENTS AND WORKSHOP ATTENDEES · ROLES SHOWN INSTEAD OF NAMES · ANONYMIZED UNDER NDA
           </p>
         </div>
@@ -374,7 +374,7 @@ export default function HomePage() {
           <ul className="space-y-2.5 mb-8">
             {snapshotBullets.map((b) => (
               <li key={b} className="flex items-start gap-3 text-ink/80">
-                <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
+                <span className="text-accent-ink font-bold mt-0.5 shrink-0">✓</span>
                 <span className="text-base sm:text-lg">{b}</span>
               </li>
             ))}
@@ -423,7 +423,7 @@ export default function HomePage() {
           </div>
 
           <p data-rise className="-mt-2 mb-8 lg:mb-10 text-base">
-            <Link href="/industries" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+            <Link href="/industries" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
               See what we&apos;d build for construction, professional services, healthcare, and multi-site operators →
             </Link>
           </p>
@@ -499,7 +499,7 @@ export default function HomePage() {
               location="ten-x-snapshot"
               label="Not ready? Get the free Snapshot first →"
               href="/assessment"
-              className="font-semibold text-ink underline underline-offset-4 hover:text-accent transition-colors"
+              className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink transition-colors"
             >
               Not ready? Get the free Snapshot first →
             </BookingLink>
@@ -525,7 +525,7 @@ export default function HomePage() {
                 <h3 className="font-bold text-ink mb-2">{faq.q}</h3>
                 <p className="text-muted text-sm leading-relaxed">{faq.a}</p>
                 {"link" in faq && faq.link && (
-                  <Link href={faq.link.href} className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
+                  <Link href={faq.link.href} className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
                     {faq.link.label}
                   </Link>
                 )}
@@ -541,7 +541,7 @@ export default function HomePage() {
       {/* Final CTA */}
       <section id="quick-win" data-section="AI quick win" className="section-padding bg-ink text-white">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
-          <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-6">
+          <p className="font-mono text-xs tracking-widest uppercase text-white/50 mb-6">
             Free · 3 minutes · Report on screen
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight mb-6 text-balance">

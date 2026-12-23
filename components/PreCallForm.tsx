@@ -189,7 +189,7 @@ export default function PreCallForm() {
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1.5">
-              Name <span className="text-accent">*</span>
+              Name <span className="text-accent-ink">*</span>
             </label>
             <input
               type="text"
@@ -202,7 +202,7 @@ export default function PreCallForm() {
           </div>
           <div>
             <label className="block text-sm font-semibold text-ink mb-1.5">
-              Email <span className="text-accent">*</span>
+              Email <span className="text-accent-ink">*</span>
             </label>
             <input
               type="email"
@@ -225,9 +225,9 @@ export default function PreCallForm() {
       <div className="card p-6 sm:p-8">
         <fieldset>
           <legend className="text-base font-bold text-ink mb-1.5">
-            <span className="font-mono text-accent mr-2">6.</span>
+            <span className="font-mono text-accent-ink mr-2">6.</span>
             On a scale of 1–5, how comfortable are you with new software?{" "}
-            <span className="text-accent">*</span>
+            <span className="text-accent-ink">*</span>
           </legend>
           <p className="text-sm text-muted mb-5">
             1 = I avoid it, 5 = I love testing tools.
@@ -243,7 +243,7 @@ export default function PreCallForm() {
                   aria-pressed={selected}
                   className={`flex-1 flex flex-col items-center justify-center gap-1 rounded-xl border py-4 transition-all duration-150 ${
                     selected
-                      ? "border-accent bg-accent text-white shadow-sm"
+                      ? "border-accent bg-accent text-ink shadow-sm"
                       : "border-border bg-paper text-ink/70 hover:border-ink/20 hover:bg-cream"
                   }`}
                 >
@@ -271,7 +271,7 @@ export default function PreCallForm() {
 
       {/* Error + submit */}
       {error && (
-        <div className="rounded-xl border border-accent/30 bg-accent/light px-4 py-3 text-sm text-accent font-medium">
+        <div className="rounded-xl border border-accent/30 bg-accent/light px-4 py-3 text-sm text-accent-ink font-medium">
           {error}
         </div>
       )}
@@ -307,12 +307,12 @@ function QuestionCard({
     <div className="card p-6 sm:p-8">
       <label className="block">
         <span className="text-base font-bold text-ink text-balance">
-          <span className="font-mono text-accent mr-2">{index}.</span>
+          <span className="font-mono text-accent-ink mr-2">{index}.</span>
           {q.label}{" "}
           {q.optional ? (
             <span className="text-xs font-normal font-mono text-muted">(optional)</span>
           ) : (
-            <span className="text-accent">*</span>
+            <span className="text-accent-ink">*</span>
           )}
         </span>
         {q.hint && <span className="mt-1.5 block text-sm text-muted">{q.hint}</span>}

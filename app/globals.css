@@ -10,7 +10,7 @@
   --accent2: #1a6b4e;
   --accent3: #2d5dce;
   --accent4: #8b5cf6;
-  --muted: #7c7a75;
+  --muted: #5f5d58;
   --border: #ddd9d0;
 }
 
@@ -58,7 +58,7 @@ body {
 
   /* Buttons */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-accent hover:bg-accent-hover transition-colors duration-150 shadow-sm;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-ink bg-accent hover:bg-accent-hover transition-colors duration-150 shadow-sm;
   }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-ink border border-ink/20 hover:border-ink/40 hover:bg-ink/5 transition-colors duration-150;
@@ -96,7 +96,7 @@ body {
     @apply border-blue/border bg-blue/light text-blue;
   }
   .tier-orange {
-    @apply border-accent/30 bg-accent/light text-accent;
+    @apply border-accent/30 bg-accent/light text-accent-ink;
   }
   .tier-purple {
     @apply border-purple/border bg-purple/light text-purple;

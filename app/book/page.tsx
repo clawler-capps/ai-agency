@@ -43,7 +43,7 @@ export default function BookPage({ searchParams }: { searchParams: { for?: strin
             <ul className="space-y-2.5">
               {covers.map((c) => (
                 <li key={c} className="flex items-start gap-3 text-ink/80">
-                  <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
+                  <span className="text-accent-ink font-bold mt-0.5 shrink-0">✓</span>
                   <span className="text-sm sm:text-base leading-relaxed">{c}</span>
                 </li>
               ))}

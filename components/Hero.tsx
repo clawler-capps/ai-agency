@@ -43,7 +43,7 @@ export default function Hero() {
             <ul className="rise space-y-2 mb-6 max-w-xl [--d:420ms]">
               {bullets.map((b, i) => (
                 <li key={i} className="flex items-start gap-3 text-ink/80">
-                  <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
+                  <span className="text-accent-ink font-bold mt-0.5 shrink-0">✓</span>
                   <span className="text-base sm:text-lg">{b}</span>
                 </li>
               ))}
@@ -77,7 +77,7 @@ export default function Hero() {
               <p className="text-sm text-muted leading-relaxed">
                 {FOUNDER.credentials} · {FOUNDER.energyYears} years of energy modeling · based in Sacramento
               </p>
-              <Link href="/about" data-grow="headshot" className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
+              <Link href="/about" data-grow="headshot" className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
                 More about Tyler →
               </Link>
             </div>

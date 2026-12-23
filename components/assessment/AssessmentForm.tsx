@@ -393,7 +393,7 @@ export default function AssessmentForm() {
               >
                 <span
                   className={`inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-mono font-bold mr-3 ${
-                    selected === opt.label ? "bg-accent text-white" : "bg-border text-muted"
+                    selected === opt.label ? "bg-accent text-ink" : "bg-border text-muted"
                   }`}
                 >
                   {opt.label}
@@ -782,7 +782,7 @@ export default function AssessmentForm() {
               <div key={i} className={i > 0 ? "pt-5 border-t border-border" : ""}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
                   <h3 className="font-bold text-ink">{i + 1}. {o.title}</h3>
-                  <span className="font-bold text-accent whitespace-nowrap tabular-nums" aria-live="polite">
+                  <span className="font-bold text-accent-ink whitespace-nowrap tabular-nums" aria-live="polite">
                     {usd(o.value.low)}–{usd(o.value.high)}/yr
                   </span>
                 </div>
@@ -865,7 +865,7 @@ export default function AssessmentForm() {
 
         {/* 4. Try it tonight */}
         <section className="card p-6 sm:p-8 border-2 border-accent/40">
-          <p className="eyebrow mb-3 text-accent">Try it tonight</p>
+          <p className="eyebrow mb-3 text-accent-ink">Try it tonight</p>
           <h2 className="text-xl sm:text-2xl font-black text-ink mb-3">
             Paste this into Claude or ChatGPT and get a head start
           </h2>
@@ -889,7 +889,7 @@ export default function AssessmentForm() {
         <section className="card p-6 sm:p-8">
           <div className="flex items-baseline justify-between flex-wrap gap-2 mb-4">
             <h2 className="eyebrow">AI readiness: {result.tier}</h2>
-            <span className="font-mono text-sm font-bold text-accent">{result.totalPct}/100</span>
+            <span className="font-mono text-sm font-bold text-accent-ink">{result.totalPct}/100</span>
           </div>
           <div className="space-y-3">
             {result.pillars.map((p) => (
@@ -1006,7 +1006,7 @@ export default function AssessmentForm() {
                         {submitting ? "Opening…" : "Show my full snapshot"}
                       </button>
                       {submitError && (
-                        <div role="alert" className="text-sm text-accent text-center space-y-2">
+                        <div role="alert" className="text-sm text-accent-ink text-center space-y-2">
                           <p>{submitError}</p>
                           {suggestion && (
                             <div className="flex flex-wrap justify-center gap-2">
@@ -1034,7 +1034,7 @@ export default function AssessmentForm() {
                     </form>
                 <div className="mt-5 pt-4 border-t border-border text-center">
                   <p className="text-sm text-ink/80 mb-1">Want the full picture?</p>
-                  <Link href="/book" className="text-sm font-semibold text-accent underline">
+                  <Link href="/book" className="text-sm font-semibold text-accent-ink underline">
                     Book a free 15-minute call →
                   </Link>
                 </div>
@@ -1047,7 +1047,7 @@ export default function AssessmentForm() {
           <>
             {/* 6. Next step */}
             <div className="card p-6 sm:p-8 bg-accent/light border-accent/30">
-              <p className="eyebrow mb-3 text-accent">Next step</p>
+              <p className="eyebrow mb-3 text-accent-ink">Next step</p>
               <h3 className="text-2xl font-black text-ink mb-2">
                 {isQualified ? "You're ready. Let's scope your first project." : "A short quiz found this much. A real conversation finds more."}
               </h3>
@@ -1129,7 +1129,7 @@ function Slider(props: {
     <div className="mt-2">
       <div className="flex justify-between gap-4 text-sm mb-1">
         <label htmlFor={props.id} className="font-semibold text-ink">{props.label}</label>
-        <span className="font-mono text-accent font-bold whitespace-nowrap tabular-nums">{props.display}</span>
+        <span className="font-mono text-accent-ink font-bold whitespace-nowrap tabular-nums">{props.display}</span>
       </div>
       <input
         id={props.id}

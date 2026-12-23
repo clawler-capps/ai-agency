@@ -64,8 +64,8 @@ const tiers = [
     ctaHref: "/pricing#build-day",
     external: false,
     color: "border-accent/30",
-    badgeColor: "bg-accent/light text-accent border-accent/30",
-    ctaColor: "bg-accent hover:bg-accent-hover text-white",
+    badgeColor: "bg-accent/light text-accent-ink border-accent/30",
+    ctaColor: "bg-accent hover:bg-accent-hover text-ink",
   },
   {
     number: "Lead",
@@ -110,7 +110,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
               will pay for themselves. Most owner-run businesses never need them.
             </p>
             <p className="mt-3 text-sm">
-              <Link href="/case-study/energy" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
+              <Link href="/case-study/energy" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
                 Download the 2-page case summary from an energy-company engagement →
               </Link>
             </p>

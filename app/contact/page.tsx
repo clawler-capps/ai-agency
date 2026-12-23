@@ -28,7 +28,7 @@ export default function ContactPage() {
             <BookingLink
               location="contact"
               label="intro call"
-              className="text-accent font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
+              className="text-accent-ink font-semibold underline underline-offset-2 hover:opacity-80 transition-opacity"
             >
               intro call
             </BookingLink>{" "}
@@ -51,14 +51,14 @@ export default function ContactPage() {
             <div className="card p-4">
               <dt className="eyebrow mb-1">Phone</dt>
               <dd className="text-ink font-semibold">
-                <a href={`tel:${FOUNDER.phone.replace(/[^\d+]/g, "")}`} className="hover:text-accent">{FOUNDER.phone}</a>
+                <a href={`tel:${FOUNDER.phone.replace(/[^\d+]/g, "")}`} className="hover:text-accent-ink">{FOUNDER.phone}</a>
               </dd>
             </div>
           )}
           <div className="card p-4">
             <dt className="eyebrow mb-1">Email</dt>
             <dd className="text-ink font-semibold text-sm break-all">
-              <a href={`mailto:${FOUNDER.email}`} className="hover:text-accent">{FOUNDER.email}</a>
+              <a href={`mailto:${FOUNDER.email}`} className="hover:text-accent-ink">{FOUNDER.email}</a>
             </dd>
           </div>
           <div className="card p-4">
