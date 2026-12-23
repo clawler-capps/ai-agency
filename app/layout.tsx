@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import "./effects.css";
 import SiteChrome from "@/components/SiteChrome";
@@ -10,6 +11,21 @@ import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
 import SectionRail from "@/components/effects/SectionRail";
 import HeadingLetters from "@/components/effects/HeadingLetters";
+
+// Self-hosted at build time. Tailwind and globals.css read the two variables.
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-dm-sans",
+});
+const spaceMono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-space-mono",
+});
 
 export const metadata: Metadata = {
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
@@ -29,15 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900;1,9..40,400&family=Space+Mono:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={`${dmSans.variable} ${spaceMono.variable}`}>
       <body>
         <SiteChrome>{children}</SiteChrome>
         <PageTransitions />
