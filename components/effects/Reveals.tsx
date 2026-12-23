@@ -91,10 +91,15 @@ export default function Reveals() {
     const start = () => {
       // The huge top margin counts anything scrolled past as reached.
       observer = new IntersectionObserver(onEntries, { rootMargin: "100000px 0px -8% 0px" });
-      document.querySelectorAll<HTMLElement>(TARGETS).forEach((el) => {
+      const height = window.innerHeight;
+      const scrolled = window.scrollY;
+      // Measure every block before holding any back, so the page is laid out once.
+      const below = Array.from(document.querySelectorAll<HTMLElement>(TARGETS)).filter((el) => {
         const box = el.getBoundingClientRect();
         // On screen now, above it, or part of the first screen: leave it alone.
-        if (!box.height || box.top < window.innerHeight || box.top + window.scrollY < window.innerHeight) return;
+        return box.height > 0 && box.top >= height && box.top + scrolled >= height;
+      });
+      below.forEach((el) => {
         if (el.matches(NEVER) || el.querySelector(NEVER)) return;
         const anim = el.animate(
           [{ opacity: 0, transform: `translateY(${DISTANCE}px)`, offset: 0 }],

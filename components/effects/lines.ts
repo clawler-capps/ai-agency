@@ -5,9 +5,12 @@
 // load, and from <Opening> after a client-side navigation.
 export const NUMBER_LINES = `document.querySelectorAll("[data-lines]").forEach(function (h) {
   var top = null, line = -1;
-  h.querySelectorAll(".word").forEach(function (w) {
-    if (w.style.getPropertyValue("--line")) return;
-    if (top === null || Math.abs(w.offsetTop - top) > 4) { top = w.offsetTop; line++; }
+  var words = Array.prototype.filter.call(h.querySelectorAll(".word"), function (w) {
+    return !w.style.getPropertyValue("--line");
+  });
+  var tops = words.map(function (w) { return w.offsetTop; });
+  words.forEach(function (w, i) {
+    if (top === null || Math.abs(tops[i] - top) > 4) { top = tops[i]; line++; }
     w.style.setProperty("--line", String(line));
   });
 });`;

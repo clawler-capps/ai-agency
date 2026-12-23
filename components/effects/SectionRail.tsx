@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { whenIdle } from "./defer";
 
 // "You always know your place": a reading progress bar plus a list of the
 // page's sections that marks the current one and jumps to any of them.
@@ -27,21 +28,39 @@ export default function SectionRail() {
   const fill = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    setSections(
-      Array.from(document.querySelectorAll<HTMLElement>("[data-section][id]"), (el) => ({
-        id: el.id,
-        label: el.dataset.section!,
-      }))
-    );
+    setSections([]);
+    setVisible(false);
     setOpen(false);
+    return whenIdle(() =>
+      setSections(
+        Array.from(document.querySelectorAll<HTMLElement>("[data-section][id]"), (el) => ({
+          id: el.id,
+          label: el.dataset.section!,
+        }))
+      )
+    );
   }, [pathname]);
 
   useEffect(() => {
     if (sections.length < MIN_SECTIONS) return;
     let frame = 0;
+    // Page height and where each section starts. Measured again only when the
+    // window or the page changes size, so scrolling reads nothing from layout.
+    let max = 0;
+    let tops: number[] = [];
+    let stale = true;
+    const measure = () => {
+      stale = false;
+      const y = window.scrollY;
+      max = document.documentElement.scrollHeight - window.innerHeight;
+      tops = sections.map((s) => {
+        const el = document.getElementById(s.id);
+        return el ? el.getBoundingClientRect().top + y : Infinity;
+      });
+    };
     const update = () => {
       frame = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
+      if (stale) measure();
       const y = window.scrollY;
       // Appears once the first screen is behind the visitor.
       setVisible(y > window.innerHeight * 0.8);
@@ -49,9 +68,8 @@ export default function SectionRail() {
       // Current: the last section to have passed a line just under the header.
       const line = Math.min(window.innerHeight * 0.35, 200);
       let current = 0;
-      sections.forEach((s, i) => {
-        const el = document.getElementById(s.id);
-        if (el && el.getBoundingClientRect().top <= line) current = i;
+      tops.forEach((top, i) => {
+        if (top - y <= line) current = i;
       });
       if (y >= max - 2) current = sections.length - 1;
       setActive(current);
@@ -59,13 +77,20 @@ export default function SectionRail() {
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
     };
-    update();
+    const remeasure = () => {
+      stale = true;
+      request();
+    };
+    const resized = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(remeasure);
+    resized?.observe(document.body);
+    request();
     window.addEventListener("scroll", request, { passive: true });
-    window.addEventListener("resize", request);
+    window.addEventListener("resize", remeasure);
     return () => {
       cancelAnimationFrame(frame);
+      resized?.disconnect();
       window.removeEventListener("scroll", request);
-      window.removeEventListener("resize", request);
+      window.removeEventListener("resize", remeasure);
     };
   }, [sections]);
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { onFirstMouse } from "./defer";
 
 // A soft ring that trails the mouse and widens over links and buttons. The
 // normal cursor stays. Mouse and trackpad only, and off with reduced motion.
@@ -12,9 +13,8 @@ const QUIET = "input, textarea, select, [contenteditable='true'], iframe, chat-w
 export default function CursorRing() {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ring = ref.current;
-    if (!ring) return;
+  useEffect(() => onFirstMouse((first) => {
+    const ring = ref.current!;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     let x = 0;
@@ -23,8 +23,14 @@ export default function CursorRing() {
     let ry = 0; // ring, eased toward the pointer
     let frame = 0;
     let shown = false;
+    let target: Element | null = null; // under the pointer, not yet looked at
+    let moved = false; // the page scrolled under the pointer
 
     const tick = () => {
+      if (moved && shown) over(document.elementFromPoint(x, y));
+      else if (target) over(target);
+      moved = false;
+      target = null;
       rx += (x - rx) * 0.2;
       ry += (y - ry) * 0.2;
       ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
@@ -54,12 +60,14 @@ export default function CursorRing() {
         ry = y;
         ring.setAttribute("data-visible", "");
       }
-      over(e.target as Element);
+      target = e.target as Element;
       run();
     };
     // The page moved under a still pointer (scroll, or a new page).
     const recheck = () => {
-      if (shown) over(document.elementFromPoint(x, y));
+      if (!shown) return;
+      moved = true;
+      run();
     };
     const onDown = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return hide();
@@ -82,6 +90,7 @@ export default function CursorRing() {
     document.addEventListener("visibilitychange", onVisibility);
     document.documentElement.addEventListener("pointerleave", hide);
     calm.addEventListener("change", hide);
+    onMove(first);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
@@ -92,7 +101,7 @@ export default function CursorRing() {
       document.documentElement.removeEventListener("pointerleave", hide);
       calm.removeEventListener("change", hide);
     };
-  }, []);
+  }), []);
 
   return <div ref={ref} className="cursor-ring" aria-hidden="true" />;
 }

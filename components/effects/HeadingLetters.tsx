@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
+import { onFirstMouse } from "./defer";
 
 // "Letters that react to you": the letters of a large heading near the mouse
 // change color, fading off over a few letters and easing back when it leaves.
@@ -61,11 +62,12 @@ function measure(heading: Element): Heading {
 export default function HeadingLetters() {
   const pathname = usePathname();
 
-  useEffect(() => {
+  useEffect(() => onFirstMouse((first) => {
+    const none = () => {};
     const api = window as unknown as { Highlight?: new () => { add: (r: Range) => void; clear: () => void } };
     const registry = (window.CSS as unknown as { highlights?: Registry })?.highlights;
     const Highlight = api.Highlight;
-    if (!registry || !Highlight) return;
+    if (!registry || !Highlight) return none;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -144,13 +146,23 @@ export default function HeadingLetters() {
       if (lit.size) run();
     };
 
+    // Measuring waits for the next frame, once, however many moves arrive.
+    let aiming = 0;
+    let target: Element | null = null;
     const onMove = (e: PointerEvent) => {
       if (e.pointerType !== "mouse" || !fine.matches || calm.matches) return rest();
       x = e.clientX;
       y = e.clientY;
-      aim(e.target as Element);
+      target = e.target as Element;
+      if (!aiming)
+        aiming = requestAnimationFrame(() => {
+          aiming = 0;
+          aim(target);
+        });
     };
     const onLeave = () => {
+      cancelAnimationFrame(aiming);
+      aiming = 0;
       x = y = -1;
       hovered = null;
       rest();
@@ -177,7 +189,9 @@ export default function HeadingLetters() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
     document.documentElement.addEventListener("pointerleave", onLeave);
+    onMove(first);
     return () => {
+      cancelAnimationFrame(aiming);
       cancelAnimationFrame(frame);
       window.clearTimeout(settle);
       window.removeEventListener("pointermove", onMove);
@@ -186,7 +200,7 @@ export default function HeadingLetters() {
       document.documentElement.removeEventListener("pointerleave", onLeave);
       paints.forEach((_, name) => registry.delete(name));
     };
-  }, [pathname]);
+  }), [pathname]);
 
   return null;
 }
