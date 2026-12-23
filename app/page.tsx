@@ -215,7 +215,7 @@ export default function HomePage() {
       {/* Problem */}
       <section className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
               The Problem
             </p>
@@ -228,7 +228,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {problems.map((p, i) => (
               <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 hover:border-white/20 transition-colors">
                 <div className="text-3xl mb-4">{p.icon}</div>
@@ -243,7 +243,7 @@ export default function HomePage() {
           </div>
 
           {/* Snapshot CTA, first ask after the pain is named */}
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div data-rise className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <p className="text-xl font-bold">See where your hours go this week.</p>
             <BookingLink
               location="problem-snapshot"
@@ -261,7 +261,7 @@ export default function HomePage() {
           ask, in 2 lines (StoryBrand guide block: empathy, authority, plan pointer).
           The full bio lives on /about so it doesn't hold up the path to the Snapshot. */}
       <section id="about" className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-cream section-divider">
-        <div data-grow-scope className="max-w-4xl mx-auto flex items-center gap-5 sm:gap-6">
+        <div data-rise data-grow-scope className="max-w-4xl mx-auto flex items-center gap-5 sm:gap-6">
           <Headshot size={96} />
           <div>
             <p className="eyebrow mb-1">Who you&apos;re hiring</p>
@@ -287,7 +287,7 @@ export default function HomePage() {
       {/* Proof: anonymized numbers from live engagements */}
       <section className="section-padding bg-cream section-divider">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">Real Numbers</p>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight text-balance max-w-2xl">
               From live engagements
@@ -297,7 +297,7 @@ export default function HomePage() {
               after the client confirms the hours.
             </p>
           </div>
-          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {proofStats.map((p, i) => (
               <div key={i} className="card-hover p-5 sm:p-7">
                 <div className="text-3xl font-black text-accent mb-2">{p.stat}</div>
@@ -306,10 +306,10 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <p className="mt-6 text-xs text-muted font-mono">
+          <p data-rise className="mt-6 text-xs text-muted font-mono">
             FIGURES FROM CURRENT CLIENT SCOREBOARDS · TIME VALUED AT A CONSERVATIVE $100/HR
           </p>
-          <p className="mt-3 text-sm text-muted max-w-2xl">
+          <p data-rise className="mt-3 text-sm text-muted max-w-2xl">
             Current engagements include an embedded partnership with a division of a
             publicly traded company, run under NDA, with a compliance review on
             everything executives see.{" "}
@@ -323,15 +323,17 @@ export default function HomePage() {
       {/* Social proof: real quotes, anonymized under NDA (next to the numbers) */}
       <section className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
               Client Results
             </p>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">What clients say</h2>
           </div>
 
-          <TestimonialCarousel items={testimonials} />
-          <div className="mt-6 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7">
+          <div data-rise>
+            <TestimonialCarousel items={testimonials} />
+          </div>
+          <div data-rise className="mt-6 bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-4">Before and after</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
@@ -348,7 +350,7 @@ export default function HomePage() {
               <div className="text-xs text-white/50">{beforeAfter.company}</div>
             </div>
           </div>
-          <p className="mt-6 text-xs text-white/40 font-mono">
+          <p data-rise className="mt-6 text-xs text-white/40 font-mono">
             REAL QUOTES FROM CLIENTS AND WORKSHOP ATTENDEES · ROLES SHOWN INSTEAD OF NAMES · ANONYMIZED UNDER NDA
           </p>
         </div>
@@ -356,7 +358,7 @@ export default function HomePage() {
 
       {/* Free AI Opportunity Snapshot block, right after the proof */}
       <section className="section-padding bg-paper section-divider">
-        <div className="max-w-3xl mx-auto">
+        <div data-rise-group className="max-w-3xl mx-auto">
           <p className="eyebrow mb-3">Free AI Opportunity Snapshot</p>
           <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight text-balance mb-5">
             How to find your top 3 AI time savers in 3 minutes, even if you&apos;ve never used AI
@@ -391,7 +393,7 @@ export default function HomePage() {
       {/* Who this is built for */}
       <section className="section-padding bg-paper section-divider">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">Who this is built for</p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight text-balance max-w-3xl">
               We built this for owner-run businesses and the teams growing past them
@@ -403,7 +405,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8 lg:mb-10">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8 lg:mb-10">
             {industries.map((ind, i) => (
               <div key={i} className="card-hover p-5 sm:p-6 group">
                 <div className="flex items-start gap-4">
@@ -417,14 +419,14 @@ export default function HomePage() {
             ))}
           </div>
 
-          <p className="-mt-2 mb-8 lg:mb-10 text-base">
+          <p data-rise className="-mt-2 mb-8 lg:mb-10 text-base">
             <Link href="/industries" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
               See what we&apos;d build for construction, professional services, healthcare, and multi-site operators →
             </Link>
           </p>
 
           {/* Not for you if... */}
-          <div className="bg-ink text-white rounded-2xl p-6 sm:p-10">
+          <div data-rise className="bg-ink text-white rounded-2xl p-6 sm:p-10">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-3">
               Honest disclaimer
             </p>
@@ -445,7 +447,7 @@ export default function HomePage() {
           </div>
 
           {/* Snapshot CTA, closes the gap before the service ladder */}
-          <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+          <div data-rise className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
             <p className="text-xl font-bold text-ink">Sound like your business?</p>
             <BookingLink
               location="fit-snapshot"
@@ -463,7 +465,7 @@ export default function HomePage() {
 
       {/* The 10× Rule: the high-intent zone keeps the call */}
       <section className="section-padding bg-paper section-divider">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-rise-group className="max-w-3xl mx-auto text-center">
           <p className="eyebrow mb-4">The 10× Rule</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight mb-5 text-balance">
             If we can&apos;t find 10× the fee, don&apos;t hire us
@@ -505,7 +507,7 @@ export default function HomePage() {
       {/* FAQ */}
       <section id="faq" className="section-padding bg-paper section-divider">
         <div className="max-w-3xl mx-auto">
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">FAQ</p>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
               Questions you might be asking
@@ -514,7 +516,7 @@ export default function HomePage() {
               <ChatLink>Don&apos;t see your question? Ask our AI →</ChatLink>
             </p>
           </div>
-          <div className="divide-y divide-border">
+          <div data-rise-group className="divide-y divide-border">
             {faqs.map((faq, i) => (
               <div key={i} className="py-5">
                 <h3 className="font-bold text-ink mb-2">{faq.q}</h3>
@@ -535,7 +537,7 @@ export default function HomePage() {
 
       {/* Final CTA */}
       <section className="section-padding bg-ink text-white">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-rise-group className="max-w-3xl mx-auto text-center">
           <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-6">
             Free · 3 minutes · Report on screen
           </p>

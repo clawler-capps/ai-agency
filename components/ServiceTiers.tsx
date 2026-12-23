@@ -97,7 +97,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
     <section id={variant === "teams" ? "larger-teams" : undefined} className="section-padding bg-cream section-divider">
       <div className="max-w-6xl mx-auto">
         {variant === "teams" ? (
-          <div className="mb-8 lg:mb-10">
+          <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">For larger teams</p>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
               When a whole team or division is ready
@@ -113,7 +113,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
             </p>
           </div>
         ) : (
-        <div className="mb-8 lg:mb-10">
+        <div data-rise-group className="mb-8 lg:mb-10">
           <p className="eyebrow mb-3">The Service Ladder</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight">
             Assess → Enable → Lead
@@ -130,7 +130,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
         </div>
         )}
 
-        <div data-steps-back="price" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-rise-group={variant === "teams" ? true : undefined} data-steps-back="price" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {shown.map((tier, i) => (
             <div key={i} data-grow-scope className={`card-hover p-6 sm:p-8 border-2 ${tier.color}`}>
               <div className="flex items-start justify-between mb-4">

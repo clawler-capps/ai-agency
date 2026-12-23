@@ -63,7 +63,7 @@ export default function HowItWorks() {
   return (
     <section id="how-it-works" className="section-padding bg-cream section-divider">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-8 lg:mb-10">
+        <div data-rise-group className="mb-8 lg:mb-10">
           <p className="eyebrow mb-3">How it works, in three steps</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight text-balance max-w-3xl">
             From &ldquo;I don&apos;t know where to start&rdquo; to a system that runs every week
@@ -74,7 +74,7 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        <div data-steps-back="tiles" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {steps.map((s, i) => (
             <div key={i} className="card-hover p-6 sm:p-8 group">
               {/* Step badge */}
@@ -95,15 +95,15 @@ export default function HowItWorks() {
 
         {/* The framework (was its own section): what gets built along the way */}
         <div id="framework" className="mt-10 scroll-mt-24">
-          <p className="font-mono text-xs tracking-widest uppercase text-muted mb-2">
+          <p data-rise className="font-mono text-xs tracking-widest uppercase text-muted mb-2">
             Our framework · From Tool to System
           </p>
-          <p className="text-lg text-muted max-w-2xl leading-relaxed mb-5">
+          <p data-rise className="text-lg text-muted max-w-2xl leading-relaxed mb-5">
             Most people use AI like a vending machine: ask, get an answer, repeat. We help
             you build{" "}
             <strong className="text-ink">your own systems that handle the repetitive work for you</strong>.
           </p>
-          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {layers.map((layer) => (
               <div key={layer.number} className={`rounded-2xl border p-5 ${layer.color}`}>
                 <div className={`text-xs font-mono font-bold mb-2 ${layer.labelColor}`}>
@@ -116,7 +116,7 @@ export default function HowItWorks() {
         </div>
 
         {/* Snapshot CTA after the plan */}
-        <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <div data-rise className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
           <p className="text-xl font-bold text-ink">Not sure where to start?</p>
           <BookingLink
             location="plan-snapshot"

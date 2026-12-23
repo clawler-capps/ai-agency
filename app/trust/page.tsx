@@ -84,9 +84,9 @@ export default function TrustPage() {
 
       <section id="data" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow mb-3">How client data is handled</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Four rules we work by</h2>
-          <ul className="space-y-3">
+          <p data-rise className="eyebrow mb-3">How client data is handled</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Four rules we work by</h2>
+          <ul data-rise-group className="space-y-3">
             {dataRules.map((r) => (
               <li key={r} className="flex items-start gap-3 text-ink/80">
                 <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
@@ -99,9 +99,9 @@ export default function TrustPage() {
 
       <section id="hipaa" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow mb-3">Healthcare practices</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">HIPAA</h2>
-          <div className="space-y-4 text-muted leading-relaxed">
+          <p data-rise className="eyebrow mb-3">Healthcare practices</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">HIPAA</h2>
+          <div data-rise-group className="space-y-4 text-muted leading-relaxed">
             <p>
               We don&apos;t need patient records to find your best AI wins. The Assessment is
               a conversation about how your practice runs, and we ask you not to share
@@ -124,9 +124,9 @@ export default function TrustPage() {
 
       <section id="vendors" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-4xl mx-auto">
-          <p className="eyebrow mb-3">Which AI vendors see data</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Every outside service, and what it sees</h2>
-          <div className="overflow-x-auto -mx-4 px-4">
+          <p data-rise className="eyebrow mb-3">Which AI vendors see data</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Every outside service, and what it sees</h2>
+          <div data-rise className="overflow-x-auto -mx-4 px-4">
             <table className="w-full min-w-[560px] text-sm text-left border-separate border-spacing-0">
               <thead>
                 <tr className="text-xs font-mono uppercase text-muted">
@@ -147,7 +147,7 @@ export default function TrustPage() {
             </table>
           </div>
           {/* TODO(tyler): confirm the full vendor list, e.g. any meeting-notes tool used on calls. */}
-          <p className="mt-4 text-sm text-muted">
+          <p data-rise className="mt-4 text-sm text-muted">
             In client engagements we use the AI tools you approve, in your accounts.
           </p>
         </div>
@@ -157,12 +157,12 @@ export default function TrustPage() {
 
       <section id="privacy" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow mb-3">Privacy policy</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Privacy policy</h2>
-          <p className="text-xs font-mono text-muted mb-6">
+          <p data-rise className="eyebrow mb-3">Privacy policy</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Privacy policy</h2>
+          <p data-rise className="text-xs font-mono text-muted mb-6">
             LAST UPDATED {LAST_UPDATED.toUpperCase()}
           </p>
-          <div className="space-y-5 text-sm text-ink/80 leading-relaxed">
+          <div data-rise-group className="space-y-5 text-sm text-ink/80 leading-relaxed">
             <div>
               <h3 className="font-bold text-ink mb-1">What we collect</h3>
               <p>
@@ -207,12 +207,12 @@ export default function TrustPage() {
 
       <section id="terms" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
-          <p className="eyebrow mb-3">Terms</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Terms of use</h2>
-          <p className="text-xs font-mono text-muted mb-6">
+          <p data-rise className="eyebrow mb-3">Terms</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Terms of use</h2>
+          <p data-rise className="text-xs font-mono text-muted mb-6">
             LAST UPDATED {LAST_UPDATED.toUpperCase()}
           </p>
-          <div className="space-y-5 text-sm text-ink/80 leading-relaxed">
+          <div data-rise-group className="space-y-5 text-sm text-ink/80 leading-relaxed">
             <div>
               <h3 className="font-bold text-ink mb-1">The free Snapshot</h3>
               <p>
@@ -256,9 +256,9 @@ export default function TrustPage() {
 
       <section className="section-padding bg-ink text-white">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight mb-4">Have a question about your data?</h2>
-          <p className="text-white/60 mb-6">Ask on a free 15-minute call, or read the FAQ.</p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <h2 data-rise className="text-2xl sm:text-3xl font-black tracking-tight mb-4">Have a question about your data?</h2>
+          <p data-rise className="text-white/60 mb-6">Ask on a free 15-minute call, or read the FAQ.</p>
+          <div data-rise className="flex flex-col sm:flex-row gap-3 justify-center">
             <BookingLink location="trust" label="Book a free 15-min call →" className="btn-primary px-8 py-3">
               Book a free 15-min call →
             </BookingLink>

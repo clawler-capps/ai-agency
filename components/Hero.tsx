@@ -85,7 +85,7 @@ export default function Hero() {
         </div>
 
         {/* Two before-and-afters, both from the current energy-company engagement */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div data-rise-group className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="border-l-4 border-accent/40 pl-5 py-1">
             <p className="text-base sm:text-lg text-ink/80 italic leading-relaxed">
               An executive walked into a high-stakes call planning to present the way
@@ -128,7 +128,7 @@ export default function Hero() {
         </div>
 
         {/* Bridge to the paid offer */}
-        <p className="mt-8 text-lg sm:text-xl text-muted font-light leading-relaxed max-w-2xl">
+        <p data-rise className="mt-8 text-lg sm:text-xl text-muted font-light leading-relaxed max-w-2xl">
           That&apos;s how we work: build one system once and let it carry the load.
           Ready for the full hour? The{" "}
           <strong className="font-semibold text-ink">AI Leverage Assessment</strong>{" "}

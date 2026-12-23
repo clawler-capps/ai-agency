@@ -46,7 +46,7 @@ export default function ContactPage() {
 
       {/* Direct details */}
       <section className="px-4 sm:px-6 lg:px-8 py-8 bg-paper">
-        <dl data-steps-back="tiles" className={`max-w-2xl mx-auto grid grid-cols-1 gap-4 text-center ${FOUNDER.phone ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+        <dl data-rise-group data-steps-back="tiles" className={`max-w-2xl mx-auto grid grid-cols-1 gap-4 text-center ${FOUNDER.phone ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
           {FOUNDER.phone && (
             <div className="card p-4">
               <dt className="eyebrow mb-1">Phone</dt>

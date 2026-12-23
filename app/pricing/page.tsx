@@ -200,7 +200,7 @@ export default function PricingPage() {
       {/* Inside Your Leverage Map */}
       <section className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-12">
+          <div data-rise-group className="mb-12">
             <p className="eyebrow mb-3">What You Receive</p>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
               Inside Your Leverage Map
@@ -211,7 +211,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {planSections.map((s, i) => (
               <div key={i} className={`rounded-2xl border p-6 ${s.color}`}>
                 <div className={`text-xs font-mono font-bold mb-3 ${s.labelColor}`}>
@@ -223,7 +223,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="mt-6 p-5 rounded-xl bg-green-light border border-green-border">
+          <div data-rise className="mt-6 p-5 rounded-xl bg-green-light border border-green-border">
             <p className="text-sm text-ink font-semibold mb-1">The ROI math, every time:</p>
             <p className="text-sm font-mono text-green">
               hours reclaimed/wk × $100/hr × 48 wks = annual value floor
@@ -236,7 +236,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-6 p-6 rounded-2xl bg-ink text-white">
+          <div data-rise className="mt-6 p-6 rounded-2xl bg-ink text-white">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-2">
               Then we keep score
             </p>
@@ -253,7 +253,7 @@ export default function PricingPage() {
       {/* Enable: AI Fluency Coaching */}
       <section id="enable" className="section-padding bg-cream section-divider">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-10">
+          <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-light border border-blue-border text-blue text-xs font-mono font-bold mb-4">
               Enable
             </div>
@@ -272,7 +272,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {threeSs.map((s, i) => (
               <div key={i} className={`rounded-2xl border p-6 ${s.color}`}>
                 <div className={`text-xs font-mono font-bold mb-3 ${s.labelColor}`}>
@@ -284,7 +284,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div data-rise-group className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
             <div className="p-6 rounded-2xl bg-accent/light border border-accent/30">
               <p className="text-sm text-ink font-semibold mb-2">
                 What a coached person is worth
@@ -305,7 +305,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="mt-8">
+          <div data-rise className="mt-8">
             <BookingLink
               location="pricing-enable"
               label="Book a Call to Discuss Team Coaching"
@@ -320,7 +320,7 @@ export default function PricingPage() {
       {/* Deploy: AI Build Day */}
       <section id="build-day" className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-10">
+          <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/light border border-accent/30 text-accent text-xs font-mono font-bold mb-4">
               Deploy
             </div>
@@ -334,7 +334,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
             {buildDayStack.map((item, i) => (
               <div key={i} className="card-hover p-6">
                 <div className="text-xs font-mono font-bold text-accent mb-3">
@@ -354,7 +354,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div data-steps-back="price" className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+          <div data-rise-group data-steps-back="price" className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
             {buildDayTiers.map((tier, i) => (
               <div
                 key={i}
@@ -377,7 +377,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="p-5 rounded-xl bg-cream border border-border max-w-2xl">
+          <div data-rise className="p-5 rounded-xl bg-cream border border-border max-w-2xl">
             <p className="text-sm text-ink font-semibold mb-1">Pricing</p>
             <p className="text-sm text-muted leading-relaxed">
               One flat fee, so fill the room. Build Days run $15K–$85K depending on
@@ -389,7 +389,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-8">
+          <div data-rise className="mt-8">
             <BookingLink
               location="pricing-build-day"
               label="Book a Call to Scope a Build Day"
@@ -404,7 +404,7 @@ export default function PricingPage() {
       {/* Lead: Embedded AI Partner */}
       <section id="lead" className="section-padding bg-ink text-white">
         <div className="max-w-5xl mx-auto">
-          <div className="mb-10">
+          <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-light border border-purple-border text-purple text-xs font-mono font-bold mb-4">
               Lead
             </div>
@@ -423,7 +423,7 @@ export default function PricingPage() {
           </div>
 
           {/* The return math */}
-          <div className="mb-10 p-7 rounded-2xl bg-white/5 border border-white/10">
+          <div data-rise className="mb-10 p-7 rounded-2xl bg-white/5 border border-white/10">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-3">
               The math we run toward
             </p>
@@ -444,7 +444,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div data-steps-back="price-dark" className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
+          <div data-rise-group data-steps-back="price-dark" className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
             {retainerTiers.map((tier, i) => (
               <div
                 key={i}
@@ -472,7 +472,7 @@ export default function PricingPage() {
             ))}
           </div>
 
-          <div className="p-7 rounded-2xl bg-white/5 border border-white/10 max-w-2xl">
+          <div data-rise className="p-7 rounded-2xl bg-white/5 border border-white/10 max-w-2xl">
             <p className="text-sm text-white/60 leading-relaxed">
               <strong className="text-white">Governance, built in:</strong>{" "}
               AI drafts, humans decide. Every client- and exec-facing output passes a human
@@ -481,7 +481,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="mt-8">
+          <div data-rise className="mt-8">
             <BookingLink
               location="pricing-lead"
               label="Book a free 15-min call"
@@ -495,7 +495,7 @@ export default function PricingPage() {
 
       {/* CTA */}
       <section className="section-padding bg-paper section-divider">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black text-ink tracking-tight mb-4">
             Not sure where you sit on the ladder?
           </h2>

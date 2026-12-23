@@ -107,9 +107,9 @@ export default function AboutPage() {
 
       <section className="section-padding bg-cream section-divider">
         <div className="max-w-4xl mx-auto">
-          <p className="eyebrow mb-3">Background</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Career</h2>
-          <ol className="space-y-5">
+          <p data-rise className="eyebrow mb-3">Background</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Career</h2>
+          <ol data-rise-group className="space-y-5">
             {career.map((c) => (
               <li key={c.what} className="card p-5 sm:p-6">
                 <p className="font-bold text-ink mb-1">{c.what}</p>
@@ -122,8 +122,8 @@ export default function AboutPage() {
 
       <section className="section-padding bg-paper section-divider">
         <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Skills</h2>
-          <ul className="flex flex-wrap gap-2">
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Skills</h2>
+          <ul data-rise className="flex flex-wrap gap-2">
             {skills.map((s) => (
               <li key={s} className="px-3 py-1.5 rounded-lg border border-border bg-cream text-sm text-ink">
                 {s}
@@ -135,14 +135,14 @@ export default function AboutPage() {
 
       <section className="section-padding bg-cream section-divider">
         <div className="max-w-4xl mx-auto">
-          <p className="eyebrow mb-3">The company</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">Sacramento AI Agency</h2>
-          <p className="text-muted leading-relaxed mb-6 max-w-2xl">
+          <p data-rise className="eyebrow mb-3">The company</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">Sacramento AI Agency</h2>
+          <p data-rise className="text-muted leading-relaxed mb-6 max-w-2xl">
             A one-person AI consultancy in Sacramento. I work with owner-run businesses and
             with teams inside larger companies, remotely across the U.S. and Canada and in
             person around Sacramento.
           </p>
-          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             {howWeWork.map((h) => (
               <div key={h.title} className="card p-5 bg-paper">
                 <p className="font-bold text-ink mb-2">{h.title}</p>
@@ -150,7 +150,7 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
-          <div className="rounded-2xl bg-ink text-white p-6 sm:p-8">
+          <div data-rise className="rounded-2xl bg-ink text-white p-6 sm:p-8">
             <p className="font-mono text-xs tracking-widest uppercase text-accent mb-2">A current engagement</p>
             <p className="text-white/80 leading-relaxed">
               At a North American energy company, two of the people I coached now get{" "}
@@ -167,7 +167,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section-padding bg-paper section-divider">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black text-ink tracking-tight mb-4">Start with your own numbers</h2>
           <p className="text-muted mb-8 leading-relaxed">
             The free Snapshot takes about 3 minutes and shows your top 3 AI time savers, with

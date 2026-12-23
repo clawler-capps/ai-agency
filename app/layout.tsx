@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import GhlTracking from "@/components/GhlTracking";
 import MagneticButtons from "@/components/effects/MagneticButtons";
 import PageTransitions from "@/components/effects/PageTransitions";
+import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
 
 export const metadata: Metadata = {
@@ -39,6 +40,7 @@ export default function RootLayout({
         <SiteChrome>{children}</SiteChrome>
         <PageTransitions />
         <MagneticButtons />
+        <Reveals />
         <CursorRing />
         <Analytics />
         <GhlTracking />

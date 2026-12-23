@@ -230,6 +230,15 @@ html[data-grow="card"]::view-transition-new(root) {
   object-fit: cover;
 }
 
+/* ── Rising into place (components/effects/Reveals.tsx) ───────────────────── */
+@media print {
+  [data-rise],
+  [data-rise-group] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* ── Cursor ring (components/effects/CursorRing.tsx) ──────────────────────── */
 /* The script moves the outer box; the visible ring is ::after and only scales. */
 .cursor-ring {

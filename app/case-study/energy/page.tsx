@@ -48,7 +48,7 @@ export default function EnergyCaseSummary() {
       </div>
 
       {/* Page 1 */}
-      <article className={`${page} mb-8 print:mb-0 break-after-page`}>
+      <article data-rise-group className={`${page} mb-8 print:mb-0 break-after-page`}>
         <p className="eyebrow mb-2">Case summary · anonymized under NDA</p>
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2">
           Embedded AI coaching for a North American energy company
@@ -94,7 +94,7 @@ export default function EnergyCaseSummary() {
       </article>
 
       {/* Page 2 */}
-      <article className={`${page} mb-10 print:mb-0`}>
+      <article data-rise-group className={`${page} mb-10 print:mb-0`}>
         <h2 className="text-lg font-bold mb-4">Three seats, before and after</h2>
         <div className="space-y-4 mb-8">
           {people.map((p) => (

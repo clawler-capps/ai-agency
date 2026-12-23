@@ -120,11 +120,11 @@ export default function IndustriesPage() {
       {industries.map((ind, i) => (
         <section key={ind.id} id={ind.id} className={`section-padding section-divider scroll-mt-20 ${i % 2 ? "bg-paper" : "bg-cream"}`}>
           <div className="max-w-4xl mx-auto">
-            <p className="eyebrow mb-3">{ind.who}</p>
-            <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">
+            <p data-rise className="eyebrow mb-3">{ind.who}</p>
+            <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">
               <span className="mr-2">{ind.icon}</span>{ind.name}
             </h2>
-            <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="card p-5">
                 <p className="text-xs font-mono font-bold text-accent mb-2">THE PROBLEM</p>
                 <p className="text-sm text-ink/80 leading-relaxed">{ind.problem}</p>
@@ -141,7 +141,7 @@ export default function IndustriesPage() {
               </div>
             </div>
             {ind.id === "healthcare" || ind.id === "professional-services" ? (
-              <p className="mt-4 text-sm text-muted">
+              <p data-rise className="mt-4 text-sm text-muted">
                 Worried about patient or client data?{" "}
                 <Link href="/trust#data" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
                   See how we handle it →
@@ -157,15 +157,15 @@ export default function IndustriesPage() {
           TODO(tyler): confirm titles + NDA-safe. */}
       <section id="examples" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-4xl mx-auto">
-          <p className="eyebrow mb-3">North American energy company</p>
-          <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-3">
+          <p data-rise className="eyebrow mb-3">North American energy company</p>
+          <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-3">
             Examples by role, from a current engagement
           </h2>
-          <p className="text-muted mb-6">
+          <p data-rise className="text-muted mb-6">
             We don&apos;t have a finished example for every industry yet. These come from three
             seats at one company, and the same work shows up in most businesses.
           </p>
-          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {roleExamples.map((r) => (
               <div key={r.role} className="card p-5">
                 <p className="font-bold text-ink mb-2">{r.role}</p>
@@ -174,14 +174,14 @@ export default function IndustriesPage() {
               </div>
             ))}
           </div>
-          <p className="mt-4 text-xs text-muted">
+          <p data-rise className="mt-4 text-xs text-muted">
             Hours count only after the client confirms them, valued at $100/hr. As of {PROOF.asOf}.
           </p>
         </div>
       </section>
 
       <section className="section-padding bg-ink text-white">
-        <div className="max-w-3xl mx-auto text-center">
+        <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black tracking-tight mb-4">See your own top 3 in 3 minutes</h2>
           <p className="text-white/60 mb-8">The free Snapshot works for any of these, with dollars on each idea.</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
