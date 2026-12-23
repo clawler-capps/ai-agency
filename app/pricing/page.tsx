@@ -354,7 +354,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div data-rise-group data-steps-back="price" className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+          <div data-rise-group className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
             {buildDayTiers.map((tier, i) => (
               <div
                 key={i}
@@ -444,7 +444,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div data-rise-group data-steps-back="price-dark" className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
+          <div data-rise-group className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
             {retainerTiers.map((tier, i) => (
               <div
                 key={i}

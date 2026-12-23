@@ -112,61 +112,6 @@ html[data-seen~="assessment"] [data-open="assessment"] * {
   }
 }
 
-/* Pricing tiers never fade their text. A tile steps back by losing its surface
-   and switching to solid, quieter colors that all stay above 4.5:1. */
-@media (hover: hover) and (pointer: fine) {
-  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
-    background-color: #ece9e2;
-    border-color: #ddd9d0;
-    box-shadow: none;
-  }
-  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) :is(h3, p, li, span, div):not([class*="bg-"]) {
-    color: #4a4844;
-  }
-  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-accent {
-    color: #93370b;
-  }
-  [data-steps-back="price-dark"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
-    background-color: transparent;
-    border-color: rgb(255 255 255 / 0.06);
-    color: rgb(255 255 255 / 0.66);
-  }
-  [data-steps-back="price-dark"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) :is(h3, p, li, span, div) {
-    color: rgb(255 255 255 / 0.66);
-  }
-  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-blue {
-    color: #1f418f;
-  }
-  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-purple {
-    color: #5b2bbd;
-  }
-}
-[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) {
-  background-color: #ece9e2;
-  border-color: #ddd9d0;
-  box-shadow: none;
-}
-[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) :is(h3, p, li, span, div):not([class*="bg-"]) {
-  color: #4a4844;
-}
-[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-accent {
-  color: #93370b;
-}
-[data-steps-back="price-dark"]:has(:focus-visible) > :not(:focus-within):not(:hover) {
-  background-color: transparent;
-  border-color: rgb(255 255 255 / 0.06);
-  color: rgb(255 255 255 / 0.66);
-}
-[data-steps-back="price-dark"]:has(:focus-visible) > :not(:focus-within):not(:hover) :is(h3, p, li, span, div) {
-  color: rgb(255 255 255 / 0.66);
-}
-[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-blue {
-  color: #1f418f;
-}
-[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-purple {
-  color: #5b2bbd;
-}
-
 /* ── Curtain between pages ────────────────────────────────────────────────── */
 .curtain {
   position: fixed;

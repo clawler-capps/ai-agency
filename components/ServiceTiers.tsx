@@ -133,7 +133,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
         </div>
         )}
 
-        <div data-rise-group={variant === "teams" ? true : undefined} data-steps-back="price" className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-rise-group={variant === "teams" ? true : undefined} className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {shown.map((tier, i) => (
             <div key={i} data-grow-scope className={`card-hover p-6 sm:p-8 border-2 ${tier.color}`}>
               <div className="flex items-start justify-between mb-4">
