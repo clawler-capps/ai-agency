@@ -22,9 +22,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
+            <h2 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
               Services
-            </h3>
+            </h2>
             <ul className="space-y-2">
               {[
                 { href: "/pricing#assess", label: "AI Leverage Assessment" },
@@ -42,9 +42,9 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
+            <h2 className="font-mono text-xs tracking-widest uppercase text-white/50 mb-4">
               Get Started
-            </h3>
+            </h2>
             <ul className="space-y-2">
               <li>
                 <BookingLink
