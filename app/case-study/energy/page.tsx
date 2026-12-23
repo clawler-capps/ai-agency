@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import BookingLink from "@/components/BookingLink";
 import { PROOF } from "@/lib/site";
 import PrintButton from "./PrintButton";
+import CountUp from "@/components/effects/CountUp";
 
 export const metadata: Metadata = {
   title: "Energy company case summary | Sacramento AI Agency",
@@ -64,7 +65,9 @@ export default function EnergyCaseSummary() {
         <div className="grid grid-cols-2 gap-4 mb-8">
           {headline.map((h) => (
             <div key={h.label} className="rounded-xl border border-border p-4">
-              <p className="text-2xl font-black text-accent">{h.stat}</p>
+              <p className="text-2xl font-black text-accent">
+                <CountUp text={h.stat} />
+              </p>
               <p className="text-sm text-ink/80 leading-snug">{h.label}</p>
             </div>
           ))}

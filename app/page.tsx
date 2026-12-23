@@ -5,6 +5,7 @@ import BookingLink from "@/components/BookingLink";
 import ChatWidget, { ChatLink } from "@/components/ChatWidget";
 import Link from "next/link";
 import Headshot from "@/components/Headshot";
+import CountUp from "@/components/effects/CountUp";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import { BUILD_DAY_FORMAT, FOUNDER } from "@/lib/site";
 
@@ -300,7 +301,9 @@ export default function HomePage() {
           <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {proofStats.map((p, i) => (
               <div key={i} className="card-hover p-5 sm:p-7">
-                <div className="text-3xl font-black text-accent mb-2">{p.stat}</div>
+                <div className="text-3xl font-black text-accent mb-2">
+                  <CountUp text={p.stat} />
+                </div>
                 <p className="font-semibold text-ink mb-2">{p.label}</p>
                 <p className="text-sm text-muted leading-relaxed">{p.detail}</p>
               </div>

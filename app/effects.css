@@ -434,3 +434,43 @@ html[data-grow="card"]::view-transition-new(root) {
     transition: none !important;
   }
 }
+
+/* ── Figures that count or roll (CountUp.tsx, Rolling.tsx) ────────────────── */
+/* The real text keeps its place and size; the moving copy is drawn over it. */
+.figure {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+.figure[data-counting] > span:first-child {
+  color: transparent;
+}
+.figure > [aria-hidden="true"] {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.odometer {
+  display: flex;
+  justify-content: center;
+  line-height: 1.2em;
+  white-space: pre;
+}
+.odometer .digit {
+  display: block;
+  height: 1.2em;
+  overflow: hidden;
+}
+.odometer .digit > span {
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media print {
+  .figure[data-counting] > span:first-child {
+    color: inherit;
+  }
+  .figure > [aria-hidden="true"] {
+    display: none;
+  }
+}
