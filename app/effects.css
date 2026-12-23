@@ -33,9 +33,7 @@
 
 /* Already played during this page load */
 html[data-seen~="home"] [data-open="home"] *,
-html[data-seen~="pricing"] [data-open="pricing"] *,
-html[data-seen~="contact"] [data-open="contact"] *,
-html[data-seen~="assessment"] [data-open="assessment"] * {
+html[data-seen~="contact"] [data-open="contact"] * {
   animation: none !important;
 }
 

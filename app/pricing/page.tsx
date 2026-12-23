@@ -3,7 +3,6 @@ import Link from "next/link";
 import PricingCard from "@/components/PricingCard";
 import BookingLink from "@/components/BookingLink";
 import ChatWidget from "@/components/ChatWidget";
-import Opening from "@/components/effects/Opening";
 import { BUILD_DAY_FORMAT } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -174,15 +173,14 @@ export default function PricingPage() {
     <div className="pt-20 bg-paper">
       <ChatWidget />
       {/* Header */}
-      <section id="top" data-section="Top" data-open="pricing" className="section-padding bg-paper border-b border-border">
-        <Opening id="pricing" />
+      <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto">
-          <p className="rise-light eyebrow mb-4">The Service Ladder</p>
-          <h1 className="rise-light [--d:80ms] text-5xl sm:text-6xl font-black text-ink tracking-tight mb-6">
+          <p className="eyebrow mb-4">The Service Ladder</p>
+          <h1 className="text-5xl sm:text-6xl font-black text-ink tracking-tight mb-6">
             Assess. Enable.<br />
             <span className="text-accent">Lead.</span>
           </h1>
-          <p className="rise-light [--d:160ms] text-lg text-muted max-w-xl leading-relaxed">
+          <p className="text-lg text-muted max-w-xl leading-relaxed">
             Every engagement starts with the <strong className="text-ink">$997 AI Leverage
             Assessment</strong>. Each rung
             after that is only recommended once the scoreboard shows it will pay for itself.
