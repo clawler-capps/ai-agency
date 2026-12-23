@@ -2,6 +2,9 @@ import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import { ChatLink } from "@/components/ChatWidget";
 import Headshot from "@/components/Headshot";
+import Opening from "@/components/effects/Opening";
+import Words from "@/components/effects/Words";
+import { NUMBER_LINES } from "@/components/effects/lines";
 import { FOUNDER, PROOF } from "@/lib/site";
 
 // What the free AI Snapshot gives, so the bullets match the button under them.
@@ -13,7 +16,8 @@ const bullets = [
 
 export default function Hero() {
   return (
-    <section className="relative bg-paper overflow-hidden">
+    <section data-open="home" className="relative bg-paper overflow-hidden">
+      <Opening id="home" />
       {/* Subtle texture */}
       <div className="absolute inset-0 bg-hero-texture pointer-events-none" />
 
@@ -21,19 +25,22 @@ export default function Hero() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_20rem] gap-10 lg:gap-14 items-start">
           <div className="max-w-4xl">
             {/* Eyebrow */}
-            <p className="eyebrow mb-6">
+            <p className="rise eyebrow mb-6">
               For Sacramento owners and team leads
             </p>
 
             {/* Headline (the hook) */}
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-ink leading-[1.05] tracking-tight text-balance mb-6">
-              How to look like you hired{" "}
-              <span className="text-accent">a whole new team</span>
-              {" "}without hiring anyone.
+            <h1 data-lines className="text-4xl sm:text-5xl lg:text-6xl font-black text-ink leading-[1.05] tracking-tight text-balance mb-6">
+              <Words text="How to look like you hired" />{" "}
+              <span className="text-accent">
+                <Words text="a whole new team" />
+              </span>{" "}
+              <Words text="without hiring anyone." />
             </h1>
+            <script dangerouslySetInnerHTML={{ __html: NUMBER_LINES }} />
 
             {/* What the Snapshot gives */}
-            <ul className="space-y-2 mb-6 max-w-xl">
+            <ul className="rise space-y-2 mb-6 max-w-xl [--d:420ms]">
               {bullets.map((b, i) => (
                 <li key={i} className="flex items-start gap-3 text-ink/80">
                   <span className="text-accent font-bold mt-0.5 shrink-0">✓</span>
@@ -47,20 +54,20 @@ export default function Hero() {
               location="hero"
               label="Get my free AI Snapshot →"
               href="/assessment"
-              className="btn-primary w-full sm:w-auto text-base px-8 py-4"
+              className="rise btn-primary w-full sm:w-auto text-base px-8 py-4 [--d:560ms]"
             >
               Get my free AI Snapshot →
             </BookingLink>
-            <p className="mt-3 text-xs text-muted font-mono">
+            <p className="rise mt-3 text-xs text-muted font-mono [--d:640ms]">
               FREE · 3 MINUTES · YOUR TOP 3 AI TIME SAVERS, IN DOLLARS
             </p>
-            <p className="mt-4 text-sm text-ink">
+            <p className="rise mt-4 text-sm text-ink [--d:700ms]">
               <ChatLink>Questions first? Ask our AI →</ChatLink>
             </p>
           </div>
 
           {/* The founder, in the hero's right half */}
-          <aside className="card p-5 sm:p-6 flex lg:flex-col items-center lg:items-start gap-5 bg-cream/90">
+          <aside data-grow-scope className="rise [--d:500ms] card p-5 sm:p-6 flex lg:flex-col items-center lg:items-start gap-5 bg-cream/90">
             {/* Square on phones and tablets, 4:5 portrait in the wide hero column */}
             <Headshot size={112} priority className="lg:hidden" />
             <Headshot size={270} portrait priority className="hidden lg:block w-full h-auto" />
@@ -70,7 +77,7 @@ export default function Hero() {
               <p className="text-sm text-muted leading-relaxed">
                 {FOUNDER.credentials} · {FOUNDER.energyYears} years of energy modeling · based in Sacramento
               </p>
-              <Link href="/about" className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
+              <Link href="/about" data-grow="headshot" className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent">
                 More about Tyler →
               </Link>
             </div>

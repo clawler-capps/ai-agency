@@ -3,6 +3,7 @@ import Link from "next/link";
 import PricingCard from "@/components/PricingCard";
 import BookingLink from "@/components/BookingLink";
 import ChatWidget from "@/components/ChatWidget";
+import Opening from "@/components/effects/Opening";
 import { BUILD_DAY_FORMAT } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -173,14 +174,15 @@ export default function PricingPage() {
     <div className="pt-20 bg-paper">
       <ChatWidget />
       {/* Header */}
-      <section className="section-padding bg-paper border-b border-border">
+      <section data-open="pricing" className="section-padding bg-paper border-b border-border">
+        <Opening id="pricing" />
         <div className="max-w-4xl mx-auto">
-          <p className="eyebrow mb-4">The Service Ladder</p>
-          <h1 className="text-5xl sm:text-6xl font-black text-ink tracking-tight mb-6">
+          <p className="rise-light eyebrow mb-4">The Service Ladder</p>
+          <h1 className="rise-light [--d:80ms] text-5xl sm:text-6xl font-black text-ink tracking-tight mb-6">
             Assess. Enable.<br />
             <span className="text-accent">Lead.</span>
           </h1>
-          <p className="text-lg text-muted max-w-xl leading-relaxed">
+          <p className="rise-light [--d:160ms] text-lg text-muted max-w-xl leading-relaxed">
             Every engagement starts with the <strong className="text-ink">$997 AI Leverage
             Assessment</strong>. Each rung
             after that is only recommended once the scoreboard shows it will pay for itself.
@@ -209,7 +211,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {planSections.map((s, i) => (
               <div key={i} className={`rounded-2xl border p-6 ${s.color}`}>
                 <div className={`text-xs font-mono font-bold mb-3 ${s.labelColor}`}>
@@ -270,7 +272,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {threeSs.map((s, i) => (
               <div key={i} className={`rounded-2xl border p-6 ${s.color}`}>
                 <div className={`text-xs font-mono font-bold mb-3 ${s.labelColor}`}>
@@ -332,7 +334,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
             {buildDayStack.map((item, i) => (
               <div key={i} className="card-hover p-6">
                 <div className="text-xs font-mono font-bold text-accent mb-3">
@@ -352,7 +354,7 @@ export default function PricingPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+          <div data-steps-back="price" className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
             {buildDayTiers.map((tier, i) => (
               <div
                 key={i}
@@ -442,7 +444,7 @@ export default function PricingPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
+          <div data-steps-back="price-dark" className="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10 items-start">
             {retainerTiers.map((tier, i) => (
               <div
                 key={i}

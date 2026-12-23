@@ -7,6 +7,7 @@ import { useStepEvents } from "./stepEvents";
 import type { StepId } from "./steps";
 
 import Link from "next/link";
+import Opening from "@/components/effects/Opening";
 import { BOOKING_EMBED_URL } from "@/lib/booking";
 import { ASSESSMENT_CHECKOUT_URL } from "@/lib/site";
 import {
@@ -336,23 +337,25 @@ export default function AssessmentForm() {
   // ──────────────────────────────────────────────────────────────────────────
   if (phase === "intro") {
     return (
-      <div className="text-center py-12">
-        <p className="eyebrow mb-6">Free · About 3 minutes · No tech knowledge needed</p>
-        <h1 className="text-4xl sm:text-5xl font-black text-ink tracking-tight mb-5">
+      <div data-open="assessment" className="text-center py-12">
+        <Opening id="assessment" />
+        <p className="rise-light eyebrow mb-6">Free · About 3 minutes · No tech knowledge needed</p>
+        <h1 className="rise-light [--d:80ms] text-4xl sm:text-5xl font-black text-ink tracking-tight mb-5">
           Free AI Opportunity Snapshot
         </h1>
-        <p className="text-lg text-muted max-w-lg mx-auto mb-10 leading-relaxed">
+        <p className="rise-light [--d:160ms] text-lg text-muted max-w-lg mx-auto mb-10 leading-relaxed">
           {totalSteps} quick questions, then a few about where your time goes. We&apos;ll build
           your personal snapshot live: your top AI opportunities, what they&apos;re worth in
           dollars, and one thing you can try tonight.
         </p>
         <button
           onClick={() => { trackStep("start"); setPhase("questions"); setStep(0); window.scrollTo({ top: 0 }); }}
-          className="btn-primary text-base px-10 py-4"
+          className="rise-light [--d:240ms] btn-primary text-base px-10 py-4"
+          data-magnetic
         >
           Start the Snapshot →
         </button>
-        <p className="mt-4 text-xs text-muted font-mono">
+        <p className="rise-light [--d:300ms] mt-4 text-xs text-muted font-mono">
           FIRST QUESTION IS A 1-CLICK PICK · SEE YOUR SNAPSHOT BEFORE WE ASK FOR AN EMAIL
         </p>
       </div>
