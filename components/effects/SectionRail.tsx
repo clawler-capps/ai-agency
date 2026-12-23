@@ -21,6 +21,8 @@ export default function SectionRail() {
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
   const [open, setOpen] = useState(false);
+  const [cue, setCue] = useState(false);
+  const cued = useRef(false);
   const nav = useRef<HTMLElement>(null);
   const fill = useRef<HTMLElement>(null);
 
@@ -37,9 +39,6 @@ export default function SectionRail() {
   useEffect(() => {
     if (sections.length < MIN_SECTIONS) return;
     let frame = 0;
-    let settle = 0;
-    // Buttons the compact tab must not sit on top of.
-    const actions = document.querySelectorAll<HTMLElement>('main a[class*="rounded-"], main a[class*="btn-"], main button');
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -56,32 +55,25 @@ export default function SectionRail() {
       });
       if (y >= max - 2) current = sections.length - 1;
       setActive(current);
-      // The compact tab steps aside while a button is passing underneath it.
-      const tab = nav.current?.querySelector("button")?.getBoundingClientRect();
-      const covering =
-        !!tab?.width &&
-        Array.from(actions).some((a) => {
-          const r = a.getBoundingClientRect();
-          return r.width && r.left < tab.right && r.right > tab.left && r.top < tab.bottom && r.bottom > tab.top;
-        });
-      nav.current?.toggleAttribute("data-under", covering);
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
-      // Once more after blocks still rising into place have landed.
-      window.clearTimeout(settle);
-      settle = window.setTimeout(update, 1000);
     };
     update();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(settle);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
   }, [sections]);
+
+  useEffect(() => {
+    if (!visible || cued.current) return;
+    cued.current = true;
+    setCue(true);
+  }, [visible]);
 
   // The open list closes on Escape, on a press elsewhere, and when hidden.
   useEffect(() => {
@@ -127,7 +119,13 @@ export default function SectionRail() {
       <div className="section-progress" aria-hidden="true">
         <i ref={fill} />
       </div>
-      <nav ref={nav} aria-label="Sections on this page" data-open={open || undefined}>
+      <nav
+        ref={nav}
+        aria-label="Sections on this page"
+        data-open={open || undefined}
+        data-cue={cue || undefined}
+        onAnimationEnd={() => setCue(false)}
+      >
         <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           {sections[active]?.label}
           <span aria-hidden="true">{open ? " \u25B4" : " \u25BE"}</span>
