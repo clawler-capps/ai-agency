@@ -38,7 +38,7 @@ export default function SectionRail() {
     if (sections.length < MIN_SECTIONS) return;
     let frame = 0;
     // Buttons the compact tab must not sit on top of.
-    const actions = document.querySelectorAll<HTMLElement>('main a[class*="rounded-"], main button');
+    const actions = document.querySelectorAll<HTMLElement>('main a[class*="rounded-"], main a[class*="btn-"], main button');
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
