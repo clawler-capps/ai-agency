@@ -124,7 +124,7 @@ export default function IndustriesPage() {
             <h2 className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">
               <span className="mr-2">{ind.icon}</span>{ind.name}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="card p-5">
                 <p className="text-xs font-mono font-bold text-accent mb-2">THE PROBLEM</p>
                 <p className="text-sm text-ink/80 leading-relaxed">{ind.problem}</p>
@@ -165,7 +165,7 @@ export default function IndustriesPage() {
             We don&apos;t have a finished example for every industry yet. These come from three
             seats at one company, and the same work shows up in most businesses.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {roleExamples.map((r) => (
               <div key={r.role} className="card p-5">
                 <p className="font-bold text-ink mb-2">{r.role}</p>

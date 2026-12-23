@@ -74,7 +74,7 @@ export default function HowItWorks() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div data-steps-back="tiles" className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {steps.map((s, i) => (
             <div key={i} className="card-hover p-6 sm:p-8 group">
               {/* Step badge */}
@@ -103,7 +103,7 @@ export default function HowItWorks() {
             you build{" "}
             <strong className="text-ink">your own systems that handle the repetitive work for you</strong>.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {layers.map((layer) => (
               <div key={layer.number} className={`rounded-2xl border p-5 ${layer.color}`}>
                 <div className={`text-xs font-mono font-bold mb-2 ${layer.labelColor}`}>

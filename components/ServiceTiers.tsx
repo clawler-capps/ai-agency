@@ -130,9 +130,9 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
         </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-steps-back="price" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {shown.map((tier, i) => (
-            <div key={i} className={`card-hover p-6 sm:p-8 border-2 ${tier.color}`}>
+            <div key={i} data-grow-scope className={`card-hover p-6 sm:p-8 border-2 ${tier.color}`}>
               <div className="flex items-start justify-between mb-4">
                 <span className={`inline-block px-2.5 py-1 rounded-md text-xs font-mono font-bold border ${tier.badgeColor}`}>
                   {tier.number}
@@ -159,6 +159,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <BookingLink
                     location="tiers-assess-buy"
+                    magnetic
                     label="Book the Assessment"
                     href={ASSESSMENT_CHECKOUT_URL}
                     className={`inline-flex items-center justify-center w-full py-3 rounded-xl text-sm font-semibold transition-colors ${tier.ctaColor}`}
@@ -172,7 +173,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
                   >
                     Start with a free 15-min call
                   </BookingLink>
-                  <Link href={tier.ctaHref} className="sm:col-span-2 text-center text-xs text-muted underline hover:text-ink">
+                  <Link href={tier.ctaHref} data-grow={tier.number.toLowerCase()} className="sm:col-span-2 text-center text-xs text-muted underline hover:text-ink">
                     {tier.cta}
                   </Link>
                 </div>
@@ -188,6 +189,7 @@ export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Ru
               ) : (
                 <Link
                   href={tier.ctaHref}
+                  data-grow={tier.ctaHref.split("#")[1]}
                   className={`inline-flex items-center justify-center w-full py-3 rounded-xl text-sm font-semibold transition-colors ${tier.ctaColor}`}
                 >
                   {tier.cta}

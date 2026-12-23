@@ -228,7 +228,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {problems.map((p, i) => (
               <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-5 sm:p-7 hover:border-white/20 transition-colors">
                 <div className="text-3xl mb-4">{p.icon}</div>
@@ -261,7 +261,7 @@ export default function HomePage() {
           ask, in 2 lines (StoryBrand guide block: empathy, authority, plan pointer).
           The full bio lives on /about so it doesn't hold up the path to the Snapshot. */}
       <section id="about" className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-cream section-divider">
-        <div className="max-w-4xl mx-auto flex items-center gap-5 sm:gap-6">
+        <div data-grow-scope className="max-w-4xl mx-auto flex items-center gap-5 sm:gap-6">
           <Headshot size={96} />
           <div>
             <p className="eyebrow mb-1">Who you&apos;re hiring</p>
@@ -273,7 +273,7 @@ export default function HomePage() {
             <p className="text-base sm:text-lg text-muted leading-relaxed">
               Now I find the busywork eating your week, hand it to AI, and coach your team to
               run it themselves.{" "}
-              <Link href="/about" className="font-semibold text-ink underline underline-offset-4 hover:text-accent whitespace-nowrap">
+              <Link href="/about" data-grow="headshot" className="font-semibold text-ink underline underline-offset-4 hover:text-accent whitespace-nowrap">
                 More about Tyler →
               </Link>
             </p>
@@ -297,7 +297,7 @@ export default function HomePage() {
               after the client confirms the hours.
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {proofStats.map((p, i) => (
               <div key={i} className="card-hover p-5 sm:p-7">
                 <div className="text-3xl font-black text-accent mb-2">{p.stat}</div>
@@ -403,7 +403,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8 lg:mb-10">
+          <div data-steps-back="tiles" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-8 lg:mb-10">
             {industries.map((ind, i) => (
               <div key={i} className="card-hover p-5 sm:p-6 group">
                 <div className="flex items-start gap-4">

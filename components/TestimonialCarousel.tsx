@@ -130,7 +130,7 @@ export default function TestimonialCarousel({ items }: { items: Testimonial[] })
   // Also when every card already fits on screen (3 cards on desktop): nothing to advance to.
   if (reduced || n <= visible) {
     return (
-      <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${n === 3 ? "lg:grid-cols-3" : ""}`}>
+      <div data-steps-back="tiles" className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${n === 3 ? "lg:grid-cols-3" : ""}`}>
         {items.map((t, i) => (
           <Card key={i} t={t} />
         ))}
