@@ -37,6 +37,7 @@ export default function SectionRail() {
   useEffect(() => {
     if (sections.length < MIN_SECTIONS) return;
     let frame = 0;
+    let settle = 0;
     // Buttons the compact tab must not sit on top of.
     const actions = document.querySelectorAll<HTMLElement>('main a[class*="rounded-"], main a[class*="btn-"], main button');
     const update = () => {
@@ -67,12 +68,16 @@ export default function SectionRail() {
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
+      // Once more after blocks still rising into place have landed.
+      window.clearTimeout(settle);
+      settle = window.setTimeout(update, 1000);
     };
     update();
     window.addEventListener("scroll", request, { passive: true });
     window.addEventListener("resize", request);
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
       window.removeEventListener("scroll", request);
       window.removeEventListener("resize", request);
     };
