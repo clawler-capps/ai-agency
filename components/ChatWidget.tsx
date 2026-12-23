@@ -21,13 +21,58 @@ const setFloatingPlacement = () => {
   }
 };
 
+// The widget is about 300 KB with its script, so it waits for the first sign of
+// a visitor, or a few seconds after the page has loaded.
+const FIRST_SIGNS = ["scroll", "pointermove", "pointerdown", "touchstart", "keydown"];
+const AFTER_LOAD_MS = 6000;
+let wanted = false; // stays set across client-side navigation
+let mounted = 0; // pages currently showing the widget
+
+function useChatTrigger() {
+  const [load, setLoad] = useState(wanted);
+
+  useEffect(() => {
+    if (wanted) return setLoad(true);
+    let timer = 0;
+    const go = () => {
+      wanted = true;
+      setLoad(true);
+      stop();
+      // The visitor may have left for a page without chat before it arrives.
+      window.addEventListener(
+        "LC_chatWidgetLoaded",
+        () => {
+          const w = document.querySelector<HTMLElement>("chat-widget");
+          if (w && !mounted) w.style.display = "none";
+        },
+        { once: true }
+      );
+    };
+    const arm = () => (timer = window.setTimeout(go, AFTER_LOAD_MS));
+    const stop = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("load", arm);
+      FIRST_SIGNS.forEach((name) => window.removeEventListener(name, go));
+    };
+    FIRST_SIGNS.forEach((name) => window.addEventListener(name, go, { passive: true }));
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return stop;
+  }, []);
+
+  return load;
+}
+
 // GoHighLevel (LeadConnector) chat widget, on the homepage, Pricing, Contact,
 // and the Snapshot page. Mount once per page.
 // The bubble stays in its default bottom corner; ChatLink below opens it from
 // anywhere on the page via the widget's public API
 // (window.leadConnector.chatWidget.openWidget).
 export default function ChatWidget() {
+  const load = useChatTrigger();
+
   useEffect(() => {
+    mounted++;
     const onLoaded = () => setFloatingPlacement();
     if (getApi()?.openWidget) onLoaded();
     window.addEventListener("LC_chatWidgetLoaded", onLoaded);
@@ -37,11 +82,14 @@ export default function ChatWidget() {
     const el = document.querySelector<HTMLElement>("chat-widget");
     if (el) el.style.display = "";
     return () => {
+      mounted--;
       window.removeEventListener("LC_chatWidgetLoaded", onLoaded);
       const w = document.querySelector<HTMLElement>("chat-widget");
       if (w) w.style.display = "none";
     };
   }, []);
+
+  if (!load) return null;
 
   return (
     <Script
