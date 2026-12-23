@@ -386,7 +386,8 @@ export default function AssessmentForm() {
                 key={opt.label}
                 onClick={() => pickOption(opt.label)}
                 aria-keyshortcuts={opt.label}
-                className={`w-full text-left px-5 py-4 rounded-xl border transition-all duration-150 ${
+                aria-pressed={selected === opt.label}
+                className={`press w-full text-left px-5 py-4 rounded-xl border transition-all duration-150 ${
                   selected === opt.label
                     ? "border-accent bg-accent/light text-ink"
                     : "border-border bg-cream hover:border-ink/20 text-ink/80"
@@ -505,7 +506,8 @@ export default function AssessmentForm() {
                       }, ADVANCE_DELAY_MS);
                     }
                   }}
-                  className={`w-full text-left px-5 py-4 rounded-xl border transition-all duration-150 ${
+                  aria-pressed={followupChoice === c}
+                  className={`press w-full text-left px-5 py-4 rounded-xl border transition-all duration-150 ${
                     followupChoice === c
                       ? "border-accent bg-accent/light text-ink"
                       : "border-border bg-cream hover:border-ink/20 text-ink/80"
@@ -596,7 +598,7 @@ export default function AssessmentForm() {
                     role="radio"
                     aria-checked={costBasis === value}
                     onClick={() => setCostBasis(value)}
-                    className={`px-4 py-3 rounded-xl border text-sm font-semibold transition-colors ${
+                    className={`press px-4 py-3 rounded-xl border text-sm font-semibold transition-colors ${
                       costBasis === value
                         ? "border-accent bg-accent/light text-ink"
                         : "border-border bg-cream text-ink/70 hover:border-ink/20"

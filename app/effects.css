@@ -474,3 +474,42 @@ html[data-grow="card"]::view-transition-new(root) {
     display: none;
   }
 }
+
+/* ── Snapshot answers that feel pressed ───────────────────────────────────── */
+/* CSS only, so nothing waits on it: down the instant the pointer is down,
+   springs back on release. The chosen answer also gets a heavier edge and a
+   tick, so it does not rely on color. */
+button.press {
+  position: relative;
+  padding-right: 2.75rem;
+  touch-action: manipulation;
+  transition: color 0.15s, background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+button.press[aria-pressed="true"],
+button.press[aria-checked="true"] {
+  box-shadow: 0 0 0 2px var(--ink);
+}
+button.press[aria-pressed="true"]::after,
+button.press[aria-checked="true"]::after {
+  content: "\2713" / "";
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-weight: 900;
+  color: var(--ink);
+}
+@media (prefers-reduced-motion: no-preference) {
+  button.press {
+    transition:
+      transform 0.45s cubic-bezier(0.3, 2, 0.4, 1),
+      color 0.15s,
+      background-color 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  button.press:active {
+    transform: scale(0.97);
+    transition-duration: 0.05s;
+  }
+}
