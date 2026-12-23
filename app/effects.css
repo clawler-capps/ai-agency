@@ -229,3 +229,62 @@ html[data-grow="card"]::view-transition-new(root) {
   height: 100%;
   object-fit: cover;
 }
+
+/* ── Cursor ring (components/effects/CursorRing.tsx) ──────────────────────── */
+/* The script moves the outer box; the visible ring is ::after and only scales. */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 110; /* above the page curtain */
+  width: 46px;
+  height: 46px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+  transition: opacity 200ms ease;
+  view-transition-name: cursor-ring;
+}
+.cursor-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  /* a cream edge keeps it visible on the orange buttons and dark sections */
+  box-shadow: 0 0 0 1px rgb(244 242 237 / 0.75);
+  transform: scale(0.6);
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease;
+}
+.cursor-ring[data-visible] {
+  opacity: 0.75;
+}
+.cursor-ring[data-hover] {
+  opacity: 1;
+}
+.cursor-ring[data-hover]::after {
+  transform: scale(1);
+  background-color: rgb(232 93 38 / 0.1);
+}
+.cursor-ring[data-down]::after {
+  transform: scale(0.45);
+}
+.cursor-ring[data-quiet] {
+  opacity: 0;
+}
+/* During a card or picture grow the ring stays live on top. */
+::view-transition-group(cursor-ring) {
+  animation: none;
+  z-index: 1;
+}
+::view-transition-old(cursor-ring) {
+  display: none;
+}
+::view-transition-new(cursor-ring) {
+  animation: none;
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce), print {
+  .cursor-ring {
+    display: none;
+  }
+}

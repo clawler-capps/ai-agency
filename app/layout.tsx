@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import GhlTracking from "@/components/GhlTracking";
 import MagneticButtons from "@/components/effects/MagneticButtons";
 import PageTransitions from "@/components/effects/PageTransitions";
+import CursorRing from "@/components/effects/CursorRing";
 
 export const metadata: Metadata = {
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
@@ -38,6 +39,7 @@ export default function RootLayout({
         <SiteChrome>{children}</SiteChrome>
         <PageTransitions />
         <MagneticButtons />
+        <CursorRing />
         <Analytics />
         <GhlTracking />
       </body>
