@@ -1,0 +1,231 @@
+/* Interaction effects. Everything here rests in its finished state: content is
+   visible without JavaScript, and reduced motion gets no movement. */
+
+/* ── Opening sequence ─────────────────────────────────────────────────────── */
+.word {
+  display: inline-block;
+  vertical-align: top;
+  overflow: hidden;
+  /* room for descenders and tight tracking, taken back so nothing shifts */
+  padding: 0 0.05em 0.14em 0;
+  margin: 0 -0.05em -0.14em 0;
+}
+.word > span {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-open] .word > span {
+    animation: climb 0.75s cubic-bezier(0.16, 1, 0.3, 1)
+      calc(80ms + var(--line, 0) * 110ms) backwards;
+  }
+  [data-open] .rise {
+    animation: rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+  }
+  [data-open] .rise-light {
+    animation: rise-light 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) backwards;
+  }
+  /* Arriving by curtain: hold the opening until the curtain starts to lift. */
+  html[data-curtain] [data-open] * {
+    animation-play-state: paused !important;
+  }
+}
+
+/* Already played during this page load */
+html[data-seen~="home"] [data-open="home"] *,
+html[data-seen~="pricing"] [data-open="pricing"] *,
+html[data-seen~="contact"] [data-open="contact"] *,
+html[data-seen~="assessment"] [data-open="assessment"] * {
+  animation: none !important;
+}
+
+@keyframes climb {
+  from {
+    transform: translateY(115%) rotate(3deg);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@keyframes rise-light {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ── Primary buttons: press response (the pull is in MagneticButtons) ──────── */
+.btn-primary,
+[data-magnetic] {
+  transition-property: color, background-color, border-color, scale;
+  transition-duration: 150ms;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-primary:active,
+  [data-magnetic]:active {
+    scale: 0.97;
+  }
+}
+
+/* ── Tiles: everything else steps back ────────────────────────────────────── */
+[data-steps-back] > * {
+  transition-property: opacity, filter, scale, translate, color, background-color,
+    border-color, box-shadow;
+  transition-duration: 0.25s;
+}
+
+/* Mouse */
+@media (hover: hover) and (pointer: fine) {
+  [data-steps-back="tiles"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
+    opacity: 0.55;
+    filter: saturate(0.4);
+  }
+}
+/* Keyboard */
+[data-steps-back="tiles"]:has(:focus-visible) > :not(:focus-within):not(:hover) {
+  opacity: 0.55;
+  filter: saturate(0.4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @media (hover: hover) and (pointer: fine) {
+    [data-steps-back] > * {
+      transition-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1.2);
+    }
+    [data-steps-back]:has(> :hover) > :hover {
+      translate: 0 -4px;
+    }
+    [data-steps-back]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
+      scale: 0.97;
+    }
+  }
+  [data-steps-back]:has(:focus-visible) > :not(:focus-within):not(:hover) {
+    scale: 0.97;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-steps-back] > * {
+    transition: none !important;
+  }
+}
+
+/* Pricing tiers never fade their text. A tile steps back by losing its surface
+   and switching to solid, quieter colors that all stay above 4.5:1. */
+@media (hover: hover) and (pointer: fine) {
+  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
+    background-color: #ece9e2;
+    border-color: #ddd9d0;
+    box-shadow: none;
+  }
+  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) :is(h3, p, li, span, div):not([class*="bg-"]) {
+    color: #4a4844;
+  }
+  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-accent {
+    color: #93370b;
+  }
+  [data-steps-back="price-dark"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) {
+    background-color: transparent;
+    border-color: rgb(255 255 255 / 0.06);
+    color: rgb(255 255 255 / 0.66);
+  }
+  [data-steps-back="price-dark"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) :is(h3, p, li, span, div) {
+    color: rgb(255 255 255 / 0.66);
+  }
+  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-blue {
+    color: #1f418f;
+  }
+  [data-steps-back="price"]:has(> :hover) > :not(:hover):not(:has(:focus-visible)) .text-purple {
+    color: #5b2bbd;
+  }
+}
+[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) {
+  background-color: #ece9e2;
+  border-color: #ddd9d0;
+  box-shadow: none;
+}
+[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) :is(h3, p, li, span, div):not([class*="bg-"]) {
+  color: #4a4844;
+}
+[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-accent {
+  color: #93370b;
+}
+[data-steps-back="price-dark"]:has(:focus-visible) > :not(:focus-within):not(:hover) {
+  background-color: transparent;
+  border-color: rgb(255 255 255 / 0.06);
+  color: rgb(255 255 255 / 0.66);
+}
+[data-steps-back="price-dark"]:has(:focus-visible) > :not(:focus-within):not(:hover) :is(h3, p, li, span, div) {
+  color: rgb(255 255 255 / 0.66);
+}
+[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-blue {
+  color: #1f418f;
+}
+[data-steps-back="price"]:has(:focus-visible) > :not(:focus-within):not(:hover) .text-purple {
+  color: #5b2bbd;
+}
+
+/* ── Curtain between pages ────────────────────────────────────────────────── */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+.curtain::before,
+.curtain::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 22%;
+  border-radius: 50%;
+  background: inherit;
+}
+.curtain::before {
+  top: -11%;
+}
+.curtain::after {
+  bottom: -11%;
+}
+.curtain span {
+  position: relative;
+  z-index: 1;
+  padding: 0 1rem;
+}
+.curtain span::before {
+  content: "\2022  ";
+  color: var(--accent);
+}
+
+/* ── Picture or card growing into the next page ───────────────────────────── */
+/* A card: the old page holds still while the new one opens out from it. */
+html[data-grow="card"]::view-transition-old(root),
+html[data-grow="card"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* A picture: it travels to its place on the next page. */
+::view-transition-group(grow) {
+  animation-duration: 0.55s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  border-radius: 16px;
+}
+::view-transition-old(grow),
+::view-transition-new(grow) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
