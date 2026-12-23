@@ -9,6 +9,7 @@ import PageTransitions from "@/components/effects/PageTransitions";
 import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
 import SectionRail from "@/components/effects/SectionRail";
+import HeadingLetters from "@/components/effects/HeadingLetters";
 
 export const metadata: Metadata = {
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
@@ -44,6 +45,7 @@ export default function RootLayout({
         <Reveals />
         <CursorRing />
         <SectionRail />
+        <HeadingLetters />
         <Analytics />
         <GhlTracking />
       </body>

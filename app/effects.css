@@ -542,3 +542,53 @@ button.press[aria-checked="true"]::after {
     transition-duration: 0.05s;
   }
 }
+
+/* ── Heading letters that react (components/effects/HeadingLetters.tsx) ──── */
+::highlight(letters-light-1) {
+  color: color-mix(in srgb, #e85d26 25%, #0d0f12);
+}
+::highlight(letters-light-2) {
+  color: color-mix(in srgb, #e85d26 50%, #0d0f12);
+}
+::highlight(letters-light-3) {
+  color: color-mix(in srgb, #e85d26 75%, #0d0f12);
+}
+::highlight(letters-light-4) {
+  color: color-mix(in srgb, #e85d26 100%, #0d0f12);
+}
+::highlight(letters-dark-1) {
+  color: color-mix(in srgb, #e85d26 25%, #ffffff);
+}
+::highlight(letters-dark-2) {
+  color: color-mix(in srgb, #e85d26 50%, #ffffff);
+}
+::highlight(letters-dark-3) {
+  color: color-mix(in srgb, #e85d26 75%, #ffffff);
+}
+::highlight(letters-dark-4) {
+  color: color-mix(in srgb, #e85d26 100%, #ffffff);
+}
+::highlight(letters-ink-1) {
+  color: color-mix(in srgb, #0d0f12 25%, #e85d26);
+}
+::highlight(letters-ink-2) {
+  color: color-mix(in srgb, #0d0f12 50%, #e85d26);
+}
+::highlight(letters-ink-3) {
+  color: color-mix(in srgb, #0d0f12 75%, #e85d26);
+}
+::highlight(letters-ink-4) {
+  color: color-mix(in srgb, #0d0f12 100%, #e85d26);
+}
+::highlight(letters-paper-1) {
+  color: color-mix(in srgb, #f4f2ed 25%, #e85d26);
+}
+::highlight(letters-paper-2) {
+  color: color-mix(in srgb, #f4f2ed 50%, #e85d26);
+}
+::highlight(letters-paper-3) {
+  color: color-mix(in srgb, #f4f2ed 75%, #e85d26);
+}
+::highlight(letters-paper-4) {
+  color: color-mix(in srgb, #f4f2ed 100%, #e85d26);
+}
