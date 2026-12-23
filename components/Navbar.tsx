@@ -30,7 +30,7 @@ export default function Navbar() {
     >
       <div className="max-w-[76rem] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <Link href="/" data-curtain="Home" className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <span className="text-base sm:text-xl font-bold text-ink tracking-tight">Sacramento</span>
             <span className="text-base sm:text-xl font-bold text-accent tracking-tight">AI</span>
             <span className="text-base sm:text-xl font-bold text-ink tracking-tight">Agency</span>
@@ -49,6 +49,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
+                data-curtain={link.label}
                 className="text-sm font-medium text-muted hover:text-ink transition-colors"
                 onClick={() => trackSnapshot(link.href, "nav")}
               >
@@ -100,6 +101,7 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
+                  data-curtain={link.label}
                   className="text-sm font-medium text-muted hover:text-ink py-2 px-2 rounded-lg hover:bg-ink/5 transition-colors"
                   onClick={() => {
                     trackSnapshot(link.href, "nav-mobile");

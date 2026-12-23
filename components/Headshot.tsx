@@ -8,11 +8,14 @@ export default function Headshot({
   portrait = false,
   className = "",
   priority = false,
+  growTarget,
 }: {
   size?: number;
   portrait?: boolean;
   className?: string;
   priority?: boolean;
+  // Names this picture as where a data-grow link lands.
+  growTarget?: string;
 }) {
   const src = portrait ? FOUNDER.headshotPortrait : FOUNDER.headshot;
   const width = size;
@@ -25,6 +28,7 @@ export default function Headshot({
       height={height}
       sizes={`${width}px`}
       priority={priority}
+      data-grow-target={growTarget}
       className={`rounded-2xl object-cover border border-border shrink-0 ${className}`}
     />
   );

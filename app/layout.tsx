@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./effects.css";
 import SiteChrome from "@/components/SiteChrome";
 import { Analytics } from "@vercel/analytics/next";
 import GhlTracking from "@/components/GhlTracking";
+import MagneticButtons from "@/components/effects/MagneticButtons";
+import PageTransitions from "@/components/effects/PageTransitions";
 
 export const metadata: Metadata = {
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
@@ -33,6 +36,8 @@ export default function RootLayout({
       </head>
       <body>
         <SiteChrome>{children}</SiteChrome>
+        <PageTransitions />
+        <MagneticButtons />
         <Analytics />
         <GhlTracking />
       </body>

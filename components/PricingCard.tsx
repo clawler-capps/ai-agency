@@ -66,6 +66,7 @@ export default function PricingCard({ showBookingButton = true }: PricingCardPro
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <BookingLink
               location="pricing-assess-buy"
+              magnetic
               label="Book the Assessment"
               href={ASSESSMENT_CHECKOUT_URL}
               className="block w-full py-4 rounded-xl text-base font-semibold bg-green hover:bg-green-hover text-white text-center transition-colors"

@@ -74,7 +74,7 @@ export default function AboutPage() {
     <div className="pt-20 bg-paper">
       <section className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-[16rem_minmax(0,1fr)] gap-8 md:gap-12 items-start">
-          <Headshot size={256} portrait priority className="w-full max-w-[16rem] h-auto" />
+          <Headshot size={256} portrait priority growTarget="headshot" className="w-full max-w-[16rem] h-auto" />
           <div>
             <p className="eyebrow mb-4">About</p>
             <h1 className="text-4xl sm:text-5xl font-black text-ink tracking-tight mb-6">
@@ -142,7 +142,7 @@ export default function AboutPage() {
             with teams inside larger companies, remotely across the U.S. and Canada and in
             person around Sacramento.
           </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+          <div data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
             {howWeWork.map((h) => (
               <div key={h.title} className="card p-5 bg-paper">
                 <p className="font-bold text-ink mb-2">{h.title}</p>
