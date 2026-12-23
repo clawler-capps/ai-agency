@@ -213,7 +213,7 @@ html[data-grow="card"]::view-transition-new(root) {
 .cursor-ring[data-visible] {
   opacity: 0.75;
 }
-.cursor-ring[data-hover] {
+.cursor-ring[data-visible][data-hover] {
   opacity: 1;
 }
 .cursor-ring[data-hover]::after {
@@ -223,7 +223,7 @@ html[data-grow="card"]::view-transition-new(root) {
 .cursor-ring[data-down]::after {
   transform: scale(0.45);
 }
-.cursor-ring[data-quiet] {
+.cursor-ring[data-visible][data-quiet] {
   opacity: 0;
 }
 /* During a card or picture grow the ring stays live on top. */
