@@ -9,7 +9,7 @@ interface PricingCardProps {
 export default function PricingCard({ showBookingButton = true }: PricingCardProps) {
   const includes = [
     "A one-hour conversation about how you work. No technical audit, no jargon",
-    "Finds the few places AI will make a real difference for your business, and tells you where it won't. Each fix fits what you need: an off-the-shelf tool, a custom build, or a Claude setup",
+    "Finds the few places AI will make a real difference for your business, and tells you where it won't. Each fix fits what you need: an off-the-shelf tool, a custom build, or a setup in the AI assistant you already use",
     "Every pain point plotted by payoff vs. effort, so the quick wins are obvious",
     "Recommendations ranked by payoff, each with a polished version and one that runs on tools you already pay for",
     "Every recommendation shows three numbers: hours it saves, what it costs to run, what it nets you per year",

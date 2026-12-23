@@ -867,17 +867,17 @@ export default function AssessmentForm() {
         <section className="card p-6 sm:p-8 border-2 border-accent/40">
           <p className="eyebrow mb-3 text-accent-ink">Try it tonight</p>
           <h2 className="text-xl sm:text-2xl font-black text-ink mb-3">
-            Paste this into Claude or ChatGPT and get a head start
+            Paste this into the AI assistant you use and get a head start
           </h2>
           <p className="rounded-xl bg-paper border border-border p-4 text-sm text-ink/90 leading-relaxed mb-4 whitespace-pre-wrap">
             {report.prompt}
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <a href={claudeUrl(report.prompt)} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm">
-              Open in Claude →
-            </a>
-            <a href={chatgptUrl(report.prompt)} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
+            <a href={chatgptUrl(report.prompt)} target="_blank" rel="noopener noreferrer" className="btn-primary text-sm">
               Open in ChatGPT →
+            </a>
+            <a href={claudeUrl(report.prompt)} target="_blank" rel="noopener noreferrer" className="btn-secondary text-sm">
+              Open in Claude →
             </a>
             <button type="button" onClick={copyPrompt} className="btn-secondary text-sm">
               {copied ? "Copied ✓" : "Copy prompt"}

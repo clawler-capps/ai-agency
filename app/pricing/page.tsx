@@ -53,7 +53,7 @@ const threeSs = [
     letter: "S1",
     name: "Source",
     outcome:
-      "Claude learns your role, your context, and your voice, so its answers start sounding like you.",
+      "Your AI assistant learns your role, your context, and your voice, so its answers start sounding like you.",
     color: "border-green-border bg-green-light",
     labelColor: "text-green",
   },

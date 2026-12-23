@@ -39,7 +39,7 @@ const layers = [
     number: "S1",
     title: "Source",
     description:
-      "Claude, the AI we build on, learns your business and starts sounding like you.",
+      "Your AI assistant learns your business and starts sounding like you.",
     color: "border-green-border bg-green-light",
     labelColor: "text-green",
   },

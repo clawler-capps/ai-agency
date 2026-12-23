@@ -163,7 +163,7 @@ const beforeAfter = {
   role: "Strategic Development & Financial Modeling lead",
   company: "Same energy company, a different seat",
   before: "The only person who could run the company's data-center financial model, so pricing questions waited on him.",
-  after: "Built a self-serve quick-quote pricing engine with Claude, now being rebuilt in Excel so every equation can be traced. Hours saved not confirmed yet.",
+  after: "Built a self-serve quick-quote pricing engine with AI, now being rebuilt in Excel so every equation can be traced. Hours saved not confirmed yet.",
 };
 
 // ── FAQ ───────────────────────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ const faqs = [
   },
   {
     q: "What if I don't implement anything after the assessment?",
-    a: "The plan is yours regardless. Every play includes a Claude-native path you can run on tools you already have, often at $0 in added tool cost, and the plan ends with concrete start-Monday steps.",
+    a: "The plan is yours regardless. Every play includes a path you can run on the AI tools you already have, often at $0 in added tool cost, and the plan ends with concrete start-Monday steps.",
   },
   {
     q: "How do I know it's actually working?",
@@ -224,7 +224,7 @@ export default function HomePage() {
               You&apos;re wearing every hat, and your team&apos;s buried in repetitive work
             </h2>
             <p className="mt-4 text-lg text-white/60 max-w-2xl leading-relaxed">
-              You&apos;ve heard about AI. Maybe you&apos;ve dabbled with ChatGPT. But you don&apos;t
+              You&apos;ve heard about AI. Maybe you&apos;ve dabbled with a chatbot. But you don&apos;t
               have a system, and you don&apos;t have time for another 10-hour course.
             </p>
           </div>
@@ -477,7 +477,7 @@ export default function HomePage() {
             The AI Leverage Assessment exists to prove value before you commit to
             anything. After one hour of conversation, your Leverage Map shows the few
             places AI will make a real difference for your business, using an
-            off-the-shelf tool, a custom build, or a Claude setup. It also shows where AI
+            off-the-shelf tool, a custom build, or a setup in the AI assistant you already use. It also shows where AI
             won&apos;t help. If the map
             doesn&apos;t identify at least 10× the $997 fee in annual value,{" "}
             <strong className="text-ink">you get your money back</strong>.

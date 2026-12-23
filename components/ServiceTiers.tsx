@@ -13,7 +13,7 @@ const tiers = [
     tagline:
       "Know your best AI moves before you commit to anything. Each one is ranked, priced, and backed by real numbers.",
     highlights: [
-      "Finds the few places AI will make a real difference for your business, whether that's an off-the-shelf tool, a custom build, or a Claude setup",
+      "Finds the few places AI will make a real difference for your business, whether that's an off-the-shelf tool, a custom build, or a setup in the AI assistant you already use",
       "Your Leverage Map: a ranked to-do list of what to automate first, what it costs, and what it's worth per year",
       "At least 10× the fee identified in annual value, or your money back",
       "We write down what each fix should save you, then check the real number after it's built",
@@ -34,8 +34,8 @@ const tiers = [
     tagline:
       "1:1 coaching graded on outcomes. You're done when you can do the work yourself, however many sessions that takes.",
     highlights: [
-      "Source: Claude learns their world and starts sounding like them",
-      "Skills: any task done more than once becomes a Skill, a saved recipe Claude follows the same way every time",
+      "Source: their AI assistant learns their world and starts sounding like them",
+      "Skills: any task done more than once becomes a Skill, a saved recipe the AI follows the same way every time",
       "Systems: weekly reports, briefings, and follow-ups run on their own",
       "Typical result: $10K–$15K/yr in reclaimed time per person, about 10× the fee",
       "Group discounts for teams. Ask on a call",

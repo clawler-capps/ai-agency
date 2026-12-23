@@ -34,7 +34,7 @@ const people = [
   {
     role: "Strategic Development & Financial Modeling lead",
     before: "The only person who could run the company's data-center financial model.",
-    after: "Built a self-serve quick-quote pricing engine with Claude, now being rebuilt in Excel so every equation can be traced. Hours not confirmed yet.",
+    after: "Built a self-serve quick-quote pricing engine with AI, now being rebuilt in Excel so every equation can be traced. Hours not confirmed yet.",
   },
 ];
 

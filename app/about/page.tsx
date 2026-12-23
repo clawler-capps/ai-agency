@@ -49,7 +49,7 @@ const skills = [
   "Forecasting",
   "Python and R",
   "Excel model design",
-  "Building with Claude: Projects, Skills, scheduled tasks",
+  "Building with AI assistants: projects, saved skills, scheduled tasks",
   "Expert testimony and presenting to non-technical leaders",
   "Product development",
 ];
