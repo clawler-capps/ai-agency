@@ -116,6 +116,10 @@ export default function Reveals() {
       if (e.key === "F3" || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f")) showAll();
     };
     document.addEventListener("focusin", onReach);
+    // A jump from the section list: its destination is shown at once.
+    const onRail = (e: Event) =>
+      waiting.forEach((_, el) => (e.target as Node).contains(el) && show(el));
+    document.addEventListener("rail:jump", onRail);
     document.addEventListener("pointerdown", onReach);
     window.addEventListener("keydown", onKey);
     window.addEventListener("beforeprint", showAll);
@@ -133,6 +137,7 @@ export default function Reveals() {
       window.clearTimeout(failsafe);
       window.removeEventListener("load", later);
       document.removeEventListener("focusin", onReach);
+      document.removeEventListener("rail:jump", onRail);
       document.removeEventListener("pointerdown", onReach);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("beforeprint", showAll);

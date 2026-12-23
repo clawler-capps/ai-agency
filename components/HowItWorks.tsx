@@ -61,7 +61,7 @@ const layers = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="section-padding bg-cream section-divider">
+    <section id="how-it-works" data-section="How it works" className="section-padding bg-cream section-divider">
       <div className="max-w-6xl mx-auto">
         <div data-rise-group className="mb-8 lg:mb-10">
           <p className="eyebrow mb-3">How it works, in three steps</p>

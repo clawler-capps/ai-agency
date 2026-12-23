@@ -16,7 +16,7 @@ const bullets = [
 
 export default function Hero() {
   return (
-    <section data-open="home" className="relative bg-paper overflow-hidden">
+    <section id="top" data-section="Top" data-open="home" className="relative bg-paper overflow-hidden">
       <Opening id="home" />
       {/* Subtle texture */}
       <div className="absolute inset-0 bg-hero-texture pointer-events-none" />

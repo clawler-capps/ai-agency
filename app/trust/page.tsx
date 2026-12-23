@@ -82,7 +82,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section id="data" className="section-padding bg-cream section-divider scroll-mt-20">
+      <section id="data" data-section="Client data" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
           <p data-rise className="eyebrow mb-3">How client data is handled</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Four rules we work by</h2>
@@ -97,7 +97,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section id="hipaa" className="section-padding bg-paper section-divider scroll-mt-20">
+      <section id="hipaa" data-section="HIPAA" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
           <p data-rise className="eyebrow mb-3">Healthcare practices</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">HIPAA</h2>
@@ -122,7 +122,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section id="vendors" className="section-padding bg-cream section-divider scroll-mt-20">
+      <section id="vendors" data-section="AI vendors" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <p data-rise className="eyebrow mb-3">Which AI vendors see data</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Every outside service, and what it sees</h2>
@@ -155,7 +155,7 @@ export default function TrustPage() {
 
       {/* Insurance section omitted until coverage is confirmed. TODO(tyler): carrier, E&O / cyber, limits. */}
 
-      <section id="privacy" className="section-padding bg-cream section-divider scroll-mt-20">
+      <section id="privacy" data-section="Privacy policy" className="section-padding bg-cream section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
           <p data-rise className="eyebrow mb-3">Privacy policy</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Privacy policy</h2>
@@ -205,7 +205,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section id="terms" className="section-padding bg-paper section-divider scroll-mt-20">
+      <section id="terms" data-section="Terms" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-3xl mx-auto">
           <p data-rise className="eyebrow mb-3">Terms</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Terms of use</h2>
@@ -254,7 +254,7 @@ export default function TrustPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-ink text-white">
+      <section id="questions" data-section="Questions" className="section-padding bg-ink text-white">
         <div className="max-w-3xl mx-auto text-center">
           <h2 data-rise className="text-2xl sm:text-3xl font-black tracking-tight mb-4">Have a question about your data?</h2>
           <p data-rise className="text-white/60 mb-6">Ask on a free 15-minute call, or read the FAQ.</p>

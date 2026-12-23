@@ -72,7 +72,7 @@ const howWeWork = [
 export default function AboutPage() {
   return (
     <div className="pt-20 bg-paper">
-      <section className="section-padding bg-paper border-b border-border">
+      <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-[16rem_minmax(0,1fr)] gap-8 md:gap-12 items-start">
           <Headshot size={256} portrait priority growTarget="headshot" className="w-full max-w-[16rem] h-auto" />
           <div>
@@ -105,7 +105,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-cream section-divider">
+      <section id="career" data-section="Career" className="section-padding bg-cream section-divider">
         <div className="max-w-4xl mx-auto">
           <p data-rise className="eyebrow mb-3">Background</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Career</h2>
@@ -120,7 +120,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-paper section-divider">
+      <section id="skills" data-section="Skills" className="section-padding bg-paper section-divider">
         <div className="max-w-4xl mx-auto">
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">Skills</h2>
           <ul data-rise className="flex flex-wrap gap-2">
@@ -133,7 +133,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-cream section-divider">
+      <section id="company" data-section="The company" className="section-padding bg-cream section-divider">
         <div className="max-w-4xl mx-auto">
           <p data-rise className="eyebrow mb-3">The company</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">Sacramento AI Agency</h2>
@@ -166,7 +166,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-paper section-divider">
+      <section id="start" data-section="Your numbers" className="section-padding bg-paper section-divider">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black text-ink tracking-tight mb-4">Start with your own numbers</h2>
           <p className="text-muted mb-8 leading-relaxed">

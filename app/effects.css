@@ -297,3 +297,195 @@ html[data-grow="card"]::view-transition-new(root) {
     display: none;
   }
 }
+
+/* ── Section list and progress (components/effects/SectionRail.tsx) ───────── */
+.section-rail {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+.section-rail[data-visible] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.25s ease;
+}
+.section-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 55;
+  height: 3px;
+  pointer-events: none;
+}
+.section-progress i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+.section-rail a:focus-visible,
+.section-rail button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Compact: a small tab hanging under the header that opens the list. */
+.section-rail nav {
+  position: fixed;
+  top: 65px;
+  left: 8px;
+  z-index: 45; /* under the header and its menu */
+  font-size: 0.75rem;
+}
+.section-rail button {
+  display: block;
+  max-width: 12rem;
+  height: 30px;
+  padding: 0 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+.section-rail nav[data-under]:not([data-open]) button:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}
+.section-rail ol {
+  display: none;
+  list-style: none;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
+  margin-top: 4px;
+  padding: 4px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgb(13 15 18 / 0.16);
+}
+.section-rail nav[data-open] ol {
+  display: block;
+}
+.section-rail a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 0.75rem;
+  border-radius: 8px;
+  white-space: nowrap;
+  color: #4a4844;
+}
+.section-rail a[aria-current] {
+  color: var(--ink);
+  font-weight: 700;
+  background: #e85d261f;
+}
+.section-rail p {
+  display: none;
+}
+
+/* Desktop with a mouse: a slim rail of ticks in the right margin. Names show
+   on hover or focus, and always once the margin is wide enough to hold them. */
+@media (min-width: 1024px) and (pointer: fine) {
+  .section-rail nav {
+    top: 50%;
+    left: auto;
+    right: 2px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .section-rail button {
+    display: none;
+  }
+  .section-rail ol,
+  .section-rail nav[data-open] ol {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    margin: 0;
+    padding: 6px 2px;
+    background: rgb(250 248 243 / 0.94);
+    box-shadow: none;
+    border-radius: 14px;
+  }
+  .section-rail a {
+    justify-content: flex-end;
+    min-height: 22px;
+    padding: 0 3px;
+  }
+  .section-rail a span {
+    display: none;
+    margin-right: 8px;
+  }
+  .section-rail a::after {
+    content: "";
+    width: 8px;
+    height: 2px;
+    margin-right: 2px;
+    border-radius: 2px;
+    background: #8a877f;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .section-rail a[aria-current] {
+    background: none;
+  }
+  .section-rail a[aria-current]::after {
+    width: 18px;
+    height: 3px;
+    margin-right: 0;
+    background: var(--accent);
+  }
+  .section-rail nav:hover ol,
+  .section-rail nav:focus-within ol {
+    box-shadow: 0 8px 24px rgb(13 15 18 / 0.16);
+    padding-left: 6px;
+  }
+  .section-rail nav:hover a span,
+  .section-rail nav:focus-within a span {
+    display: inline;
+  }
+  .section-rail a:hover {
+    background: #e85d261f;
+  }
+  .section-rail p {
+    display: block;
+    writing-mode: vertical-rl;
+    max-height: 30vh;
+    margin-right: 3px;
+    padding: 8px 3px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: var(--ink);
+    background: rgb(250 248 243 / 0.94);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .section-rail nav:hover p,
+  .section-rail nav:focus-within p {
+    visibility: hidden;
+  }
+}
+@media (min-width: 1536px) and (pointer: fine) {
+  .section-rail a span {
+    display: inline;
+  }
+  .section-rail p {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-rail,
+  .section-rail a::after {
+    transition: none !important;
+  }
+}

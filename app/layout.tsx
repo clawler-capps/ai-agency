@@ -8,6 +8,7 @@ import MagneticButtons from "@/components/effects/MagneticButtons";
 import PageTransitions from "@/components/effects/PageTransitions";
 import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
+import SectionRail from "@/components/effects/SectionRail";
 
 export const metadata: Metadata = {
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
@@ -42,6 +43,7 @@ export default function RootLayout({
         <MagneticButtons />
         <Reveals />
         <CursorRing />
+        <SectionRail />
         <Analytics />
         <GhlTracking />
       </body>

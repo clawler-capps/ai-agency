@@ -213,7 +213,7 @@ export default function HomePage() {
       <Hero />
 
       {/* Problem */}
-      <section className="section-padding bg-ink text-white">
+      <section id="problem" data-section="The problem" className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
             <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
@@ -260,7 +260,7 @@ export default function HomePage() {
       {/* Founder strip: the guide shows up early, right after the first Snapshot
           ask, in 2 lines (StoryBrand guide block: empathy, authority, plan pointer).
           The full bio lives on /about so it doesn't hold up the path to the Snapshot. */}
-      <section id="about" className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-cream section-divider">
+      <section id="about" data-section="Who you're hiring" className="px-4 sm:px-6 lg:px-8 py-8 sm:py-10 bg-cream section-divider">
         <div data-rise data-grow-scope className="max-w-4xl mx-auto flex items-center gap-5 sm:gap-6">
           <Headshot size={96} />
           <div>
@@ -285,7 +285,7 @@ export default function HomePage() {
       <HowItWorks />
 
       {/* Proof: anonymized numbers from live engagements */}
-      <section className="section-padding bg-cream section-divider">
+      <section id="numbers" data-section="Real numbers" className="section-padding bg-cream section-divider">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">Real Numbers</p>
@@ -321,7 +321,7 @@ export default function HomePage() {
       </section>
 
       {/* Social proof: real quotes, anonymized under NDA (next to the numbers) */}
-      <section className="section-padding bg-ink text-white">
+      <section id="results" data-section="What clients say" className="section-padding bg-ink text-white">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
             <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-3">
@@ -357,7 +357,7 @@ export default function HomePage() {
       </section>
 
       {/* Free AI Opportunity Snapshot block, right after the proof */}
-      <section className="section-padding bg-paper section-divider">
+      <section id="snapshot" data-section="Free AI Snapshot" className="section-padding bg-paper section-divider">
         <div data-rise-group className="max-w-3xl mx-auto">
           <p className="eyebrow mb-3">Free AI Opportunity Snapshot</p>
           <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight text-balance mb-5">
@@ -391,7 +391,7 @@ export default function HomePage() {
       </section>
 
       {/* Who this is built for */}
-      <section className="section-padding bg-paper section-divider">
+      <section id="fit" data-section="Who it's built for" className="section-padding bg-paper section-divider">
         <div className="max-w-6xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">Who this is built for</p>
@@ -464,7 +464,7 @@ export default function HomePage() {
       <ServiceTiers rungs={["Assess", "Enable"]} />
 
       {/* The 10× Rule: the high-intent zone keeps the call */}
-      <section className="section-padding bg-paper section-divider">
+      <section id="ten-x" data-section="The 10× Rule" className="section-padding bg-paper section-divider">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
           <p className="eyebrow mb-4">The 10× Rule</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight mb-5 text-balance">
@@ -505,7 +505,7 @@ export default function HomePage() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="section-padding bg-paper section-divider">
+      <section id="faq" data-section="FAQ" className="section-padding bg-paper section-divider">
         <div className="max-w-3xl mx-auto">
           <div data-rise-group className="mb-8 lg:mb-10">
             <p className="eyebrow mb-3">FAQ</p>
@@ -536,7 +536,7 @@ export default function HomePage() {
       <ServiceTiers rungs={["Deploy", "Lead"]} variant="teams" />
 
       {/* Final CTA */}
-      <section className="section-padding bg-ink text-white">
+      <section id="quick-win" data-section="AI quick win" className="section-padding bg-ink text-white">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
           <p className="font-mono text-xs tracking-widest uppercase text-white/40 mb-6">
             Free · 3 minutes · Report on screen

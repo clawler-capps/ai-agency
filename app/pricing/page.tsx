@@ -174,7 +174,7 @@ export default function PricingPage() {
     <div className="pt-20 bg-paper">
       <ChatWidget />
       {/* Header */}
-      <section data-open="pricing" className="section-padding bg-paper border-b border-border">
+      <section id="top" data-section="Top" data-open="pricing" className="section-padding bg-paper border-b border-border">
         <Opening id="pricing" />
         <div className="max-w-4xl mx-auto">
           <p className="rise-light eyebrow mb-4">The Service Ladder</p>
@@ -191,14 +191,14 @@ export default function PricingPage() {
       </section>
 
       {/* Assess: AI Leverage Assessment */}
-      <section className="section-padding bg-cream section-divider">
+      <section id="assessment" data-section="Assessment" className="section-padding bg-cream section-divider">
         <div className="max-w-3xl mx-auto">
           <PricingCard showBookingButton={true} />
         </div>
       </section>
 
       {/* Inside Your Leverage Map */}
-      <section className="section-padding bg-paper section-divider">
+      <section id="leverage-map" data-section="Your Leverage Map" className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-12">
             <p className="eyebrow mb-3">What You Receive</p>
@@ -251,7 +251,7 @@ export default function PricingPage() {
       </section>
 
       {/* Enable: AI Fluency Coaching */}
-      <section id="enable" className="section-padding bg-cream section-divider">
+      <section id="enable" data-section="Coaching" className="section-padding bg-cream section-divider">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-blue-light border border-blue-border text-blue text-xs font-mono font-bold mb-4">
@@ -318,7 +318,7 @@ export default function PricingPage() {
       </section>
 
       {/* Deploy: AI Build Day */}
-      <section id="build-day" className="section-padding bg-paper section-divider">
+      <section id="build-day" data-section="Build Day" className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-accent/light border border-accent/30 text-accent text-xs font-mono font-bold mb-4">
@@ -402,7 +402,7 @@ export default function PricingPage() {
       </section>
 
       {/* Lead: Embedded AI Partner */}
-      <section id="lead" className="section-padding bg-ink text-white">
+      <section id="lead" data-section="Embedded Partner" className="section-padding bg-ink text-white">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-light border border-purple-border text-purple text-xs font-mono font-bold mb-4">
@@ -494,7 +494,7 @@ export default function PricingPage() {
       </section>
 
       {/* CTA */}
-      <section className="section-padding bg-paper section-divider">
+      <section id="where-you-sit" data-section="Where you sit" className="section-padding bg-paper section-divider">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black text-ink tracking-tight mb-4">
             Not sure where you sit on the ladder?

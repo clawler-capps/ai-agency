@@ -94,7 +94,10 @@ const tiers = [
 export default function ServiceTiers({ rungs, variant = "ladder" }: { rungs?: Rung[]; variant?: "ladder" | "teams" }) {
   const shown = rungs ? tiers.filter((t) => rungs.includes(t.number as Rung)) : tiers;
   return (
-    <section id={variant === "teams" ? "larger-teams" : undefined} className="section-padding bg-cream section-divider">
+    <section
+      id={variant === "teams" ? "larger-teams" : "ladder"}
+      data-section={variant === "teams" ? "For larger teams" : "Service ladder"}
+      className="section-padding bg-cream section-divider">
       <div className="max-w-6xl mx-auto">
         {variant === "teams" ? (
           <div data-rise-group className="mb-8 lg:mb-10">

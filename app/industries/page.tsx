@@ -13,6 +13,8 @@ type Industry = {
   id: string;
   icon: string;
   name: string;
+  // Label in the section list.
+  short: string;
   who: string;
   problem: string;
   build: string[];
@@ -25,6 +27,7 @@ const industries: Industry[] = [
     id: "construction",
     icon: "🏗️",
     name: "Construction & ADU builders",
+    short: "Construction",
     who: "General contractors, ADU and remodel builders, specialty trades",
     problem:
       "Estimates get written at night, change orders live in texts, and the owner is the only one who knows where every job stands. Leads wait days for a bid.",
@@ -38,6 +41,7 @@ const industries: Industry[] = [
     id: "professional-services",
     icon: "⚖️",
     name: "Professional services: law, CPA, insurance",
+    short: "Professional services",
     who: "Small law firms, CPA and bookkeeping practices, independent insurance agencies",
     problem:
       "Intake forms get retyped, the same client emails get written fifty times a season, and billable people spend hours on admin nobody bills for.",
@@ -51,6 +55,7 @@ const industries: Industry[] = [
     id: "healthcare",
     icon: "🏥",
     name: "Healthcare practices",
+    short: "Healthcare",
     who: "Dental, chiropractic, physical therapy, med spa, and small medical practices",
     problem:
       "Front-desk staff juggle phones, reminders, and insurance questions. No-shows leave gaps, and reviews and recalls fall behind.",
@@ -64,6 +69,7 @@ const industries: Industry[] = [
     id: "multi-site",
     icon: "🔗",
     name: "Multi-site operators",
+    short: "Multi-site",
     who: "Franchise groups, multi-location service businesses, property managers",
     problem:
       "Every location runs a little differently. Weekly numbers arrive late and in five formats, and the same question gets answered by every manager.",
@@ -96,7 +102,7 @@ const roleExamples = [
 export default function IndustriesPage() {
   return (
     <div className="pt-20 bg-paper">
-      <section className="section-padding bg-paper border-b border-border">
+      <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto">
           <p className="eyebrow mb-4">Industries</p>
           <h1 className="text-4xl sm:text-5xl font-black text-ink tracking-tight mb-6">
@@ -118,7 +124,7 @@ export default function IndustriesPage() {
       </section>
 
       {industries.map((ind, i) => (
-        <section key={ind.id} id={ind.id} className={`section-padding section-divider scroll-mt-20 ${i % 2 ? "bg-paper" : "bg-cream"}`}>
+        <section key={ind.id} id={ind.id} data-section={ind.short} className={`section-padding section-divider scroll-mt-20 ${i % 2 ? "bg-paper" : "bg-cream"}`}>
           <div className="max-w-4xl mx-auto">
             <p data-rise className="eyebrow mb-3">{ind.who}</p>
             <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-6">
@@ -155,7 +161,7 @@ export default function IndustriesPage() {
       {/* Role-based examples from the current engagement. Figures: lib/site.ts PROOF
           source (client scoreboard, Aug 21, 2026); only client-confirmed hours shown.
           TODO(tyler): confirm titles + NDA-safe. */}
-      <section id="examples" className="section-padding bg-paper section-divider scroll-mt-20">
+      <section id="examples" data-section="Examples by role" className="section-padding bg-paper section-divider scroll-mt-20">
         <div className="max-w-4xl mx-auto">
           <p data-rise className="eyebrow mb-3">North American energy company</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-3">
@@ -180,7 +186,7 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-ink text-white">
+      <section id="your-top-3" data-section="Your top 3" className="section-padding bg-ink text-white">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
           <h2 className="text-3xl font-black tracking-tight mb-4">See your own top 3 in 3 minutes</h2>
           <p className="text-white/60 mb-8">The free Snapshot works for any of these, with dollars on each idea.</p>

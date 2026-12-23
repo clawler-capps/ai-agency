@@ -37,6 +37,8 @@ export default function SectionRail() {
   useEffect(() => {
     if (sections.length < MIN_SECTIONS) return;
     let frame = 0;
+    // Buttons the compact tab must not sit on top of.
+    const actions = document.querySelectorAll<HTMLElement>('main a[class*="rounded-"], main button');
     const update = () => {
       frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -53,6 +55,15 @@ export default function SectionRail() {
       });
       if (y >= max - 2) current = sections.length - 1;
       setActive(current);
+      // The compact tab steps aside while a button is passing underneath it.
+      const tab = nav.current?.querySelector("button")?.getBoundingClientRect();
+      const covering =
+        !!tab?.width &&
+        Array.from(actions).some((a) => {
+          const r = a.getBoundingClientRect();
+          return r.width && r.left < tab.right && r.right > tab.left && r.top < tab.bottom && r.bottom > tab.top;
+        });
+      nav.current?.toggleAttribute("data-under", covering);
     };
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update);
