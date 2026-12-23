@@ -8,6 +8,7 @@ import type { StepId } from "./steps";
 
 import Link from "next/link";
 import Opening from "@/components/effects/Opening";
+import Rolling from "@/components/effects/Rolling";
 import { BOOKING_EMBED_URL } from "@/lib/booking";
 import { ASSESSMENT_CHECKOUT_URL } from "@/lib/site";
 import {
@@ -835,7 +836,7 @@ export default function AssessmentForm() {
           <div className="mt-6 rounded-xl bg-accent/light border border-accent/30 p-5">
             <p className="font-mono text-xs uppercase tracking-widest text-muted mb-1">Your top 3, added up</p>
             <p className="text-3xl font-black text-accent tabular-nums" aria-live="polite">
-              {usd(total.low)}–{usd(total.high)}
+              <Rolling text={usd(total.low)} ready={unlocked} />–<Rolling text={usd(total.high)} ready={unlocked} />
               <span className="text-lg font-bold text-ink/70"> a year</span>
             </p>
           </div>
