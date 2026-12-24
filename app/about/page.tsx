@@ -4,6 +4,8 @@ import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import Headshot from "@/components/Headshot";
 import { FOUNDER, PROOF } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/about",
@@ -74,6 +76,7 @@ const howWeWork = [
 export default function AboutPage() {
   return (
     <div className="pt-20 bg-paper">
+      <JsonLd data={breadcrumbs("About", "/about")} />
       <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-[16rem_minmax(0,1fr)] gap-8 md:gap-12 items-start">
           <Headshot size={256} portrait priority growTarget="headshot" className="w-full max-w-[16rem] h-auto" />

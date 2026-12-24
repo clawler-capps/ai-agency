@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import { FOUNDER } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/trust",
@@ -56,6 +58,7 @@ const dataRules = [
 export default function TrustPage() {
   return (
     <div className="pt-20 bg-paper">
+      <JsonLd data={breadcrumbs("Trust, privacy and terms", "/trust")} />
       <section className="section-padding bg-paper border-b border-border">
         <div className="max-w-3xl mx-auto">
           <p className="eyebrow mb-4">Trust</p>

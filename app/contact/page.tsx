@@ -5,6 +5,8 @@ import BookingLink from "@/components/BookingLink";
 import ChatWidget, { ChatLink } from "@/components/ChatWidget";
 import { FOUNDER } from "@/lib/site";
 import Opening from "@/components/effects/Opening";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/contact",
@@ -16,6 +18,7 @@ export const metadata: Metadata = pageMeta({
 export default function ContactPage() {
   return (
     <div className="pt-20 bg-paper">
+      <JsonLd data={breadcrumbs("Contact", "/contact")} />
       <ChatWidget />
       {/* Header */}
       <section data-open="contact" className="section-padding bg-paper border-b border-border">

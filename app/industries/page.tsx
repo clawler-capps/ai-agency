@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import { PROOF } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/industries",
@@ -104,6 +106,7 @@ const roleExamples = [
 export default function IndustriesPage() {
   return (
     <div className="pt-20 bg-paper">
+      <JsonLd data={breadcrumbs("Industries", "/industries")} />
       <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto">
           <p className="eyebrow mb-4">Industries</p>

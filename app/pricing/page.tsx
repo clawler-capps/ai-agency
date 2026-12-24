@@ -5,6 +5,8 @@ import PricingCard from "@/components/PricingCard";
 import BookingLink from "@/components/BookingLink";
 import ChatWidget from "@/components/ChatWidget";
 import { BUILD_DAY_FORMAT } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, servicesSchema } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/pricing",
@@ -173,13 +175,15 @@ const retainerTiers = [
 export default function PricingPage() {
   return (
     <div className="pt-20 bg-paper">
+      <JsonLd data={breadcrumbs("Pricing", "/pricing")} />
+      <JsonLd data={servicesSchema} />
       <ChatWidget />
       {/* Header */}
       <section id="top" data-section="Top" className="section-padding bg-paper border-b border-border">
         <div className="max-w-4xl mx-auto">
           <p className="eyebrow mb-4">The Service Ladder</p>
           <h1 className="text-5xl sm:text-6xl font-black text-ink tracking-tight mb-6">
-            Assess. Enable.<br />
+            Assess. Enable.{" "}<br />
             <span className="text-accent">Lead.</span>
           </h1>
           <p className="text-lg text-muted max-w-xl leading-relaxed">

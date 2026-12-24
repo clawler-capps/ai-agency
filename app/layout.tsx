@@ -12,6 +12,8 @@ import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
 import SectionRail from "@/components/effects/SectionRail";
 import HeadingLetters from "@/components/effects/HeadingLetters";
+import JsonLd from "@/components/JsonLd";
+import { siteSchema } from "@/lib/schema";
 
 // Self-hosted at build time. Tailwind and globals.css read the two variables.
 const dmSans = DM_Sans({
@@ -43,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${spaceMono.variable}`}>
       <body>
+        <JsonLd data={siteSchema} />
         <SiteChrome>{children}</SiteChrome>
         <PageTransitions />
         <MagneticButtons />

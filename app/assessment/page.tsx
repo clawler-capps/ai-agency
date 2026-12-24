@@ -3,6 +3,8 @@ import { pageMeta } from "@/lib/seo";
 import AssessmentForm from "@/components/assessment/AssessmentForm";
 import ChatWidget from "@/components/ChatWidget";
 import { questions } from "@/components/assessment/questions";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/assessment",
@@ -14,6 +16,7 @@ export const metadata: Metadata = pageMeta({
 export default function AssessmentPage() {
   return (
     <div className="min-h-screen pt-20 bg-primary-dark">
+      <JsonLd data={breadcrumbs("Free AI Snapshot", "/assessment")} />
       <ChatWidget />
       <div className="max-w-3xl mx-auto section-padding">
         <AssessmentForm />

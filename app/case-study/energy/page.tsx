@@ -4,6 +4,8 @@ import BookingLink from "@/components/BookingLink";
 import { PROOF } from "@/lib/site";
 import PrintButton from "./PrintButton";
 import CountUp from "@/components/effects/CountUp";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/case-study/energy",
@@ -45,6 +47,7 @@ const page = "mx-auto max-w-[8.5in] bg-white text-ink shadow-sm print:shadow-non
 export default function EnergyCaseSummary() {
   return (
     <div className="pt-20 print:pt-0 bg-paper print:bg-white">
+      <JsonLd data={breadcrumbs("Energy company case summary", "/case-study/energy")} />
       <div className="max-w-[8.5in] mx-auto px-4 py-6 flex flex-wrap items-center justify-between gap-3 print:hidden">
         <p className="text-sm text-muted">Two pages · prints to PDF from your browser</p>
         <PrintButton />
