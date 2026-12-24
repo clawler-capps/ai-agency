@@ -16,7 +16,7 @@ const LAST_UPDATED = "November 5, 2026";
 const vendors = [
   {
     name: "Anthropic (Claude)",
-    sees: "Your Snapshot answers and, if you share it, your public website. In engagements, the documents you choose to share in your own Claude workspace.",
+    sees: "Your Snapshot answers and, if you share it, your public website. In engagements, the documents you choose to share in your own AI workspace (Claude, ChatGPT or Copilot).",
     why: "Writes your Snapshot and powers the tools we build. Business plans don't train on your data.",
   },
   {
