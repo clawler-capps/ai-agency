@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import { PROOF } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Industries | Sacramento AI Agency",
+export const metadata: Metadata = pageMeta({
+  path: "/industries",
+  title: "AI for Builders, Law and Healthcare | Sacramento AI Agency",
   description:
     "What AI can take off your plate in construction and ADU building, law and CPA and insurance offices, healthcare practices, and multi-site operators.",
-};
+});
 
 type Industry = {
   id: string;

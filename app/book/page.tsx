@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Headshot from "@/components/Headshot";
 import { BOOKING_EMBED_URL, BOOKING_URL } from "@/lib/booking";
 import { ASSESSMENT_CHECKOUT_LIVE, FOUNDER } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/book",
   title: "Book a free 15-minute call | Sacramento AI Agency",
-  description: "Pick a time for a free 15-minute call with Tyler Capps. No pitch, just a look at where AI can save you time.",
-};
+  description:
+    "Pick a time for a free 15-minute call with Tyler Capps. No pitch, just a look at where AI can save you time and what a first build would cost and save.",
+});
 
 const covers = [
   "Where your week goes, and the one or two tasks AI can take off it first",

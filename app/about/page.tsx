@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import Headshot from "@/components/Headshot";
 import { FOUNDER, PROOF } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "About Tyler Capps and Sacramento AI Agency",
+export const metadata: Metadata = pageMeta({
+  path: "/about",
+  title: "About Tyler Capps, Energy Economist | Sacramento AI Agency",
   description:
-    "Tyler Capps is an MIT-trained engineer and energy economist in Sacramento. He helps owners and teams hand repetitive work to AI and coaches their people to run it.",
-};
+    "Tyler Capps is an MIT-trained engineer and energy economist in Sacramento who helps owners and teams hand repetitive work to AI and coaches their people.",
+});
 
 // Facts only. Sources: Tyler's resume (AI-OS/personal/resume/Tyler-Capps-Resume.md) and
 // his own spoken bio in the Aug 14 and Aug 18, 2026 Certarus pitch transcripts.

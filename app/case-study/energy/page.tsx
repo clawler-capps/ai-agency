@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import BookingLink from "@/components/BookingLink";
 import { PROOF } from "@/lib/site";
 import PrintButton from "./PrintButton";
 import CountUp from "@/components/effects/CountUp";
 
-export const metadata: Metadata = {
-  title: "Energy company case summary | Sacramento AI Agency",
+export const metadata: Metadata = pageMeta({
+  path: "/case-study/energy",
+  title: "Energy Company AI Case Study | Sacramento AI Agency",
   description:
     "Two-page case summary of an embedded AI engagement with a North American energy company: the approach, the scoreboard, and the hours realized.",
-};
+});
 
 // Proven figures only, from the client's leverage scoreboard (see lib/site.ts PROOF
 // for the source file and which rows count). TODO(tyler): confirm NDA-safe wording,

@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import AssessmentForm from "@/components/assessment/AssessmentForm";
 import ChatWidget from "@/components/ChatWidget";
 import { questions } from "@/components/assessment/questions";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/assessment",
   title: "Free AI Opportunity Snapshot | Sacramento AI Agency",
-  description: `Answer ${questions.length} quick questions about your business and get a snapshot of where AI can save you the most time and money.`,
-};
+  description:
+    `${questions.length} quick questions, then a few about where your time goes. See your top AI opportunities, what they're worth in dollars, and one thing to try tonight.`,
+});
 
 export default function AssessmentPage() {
   return (

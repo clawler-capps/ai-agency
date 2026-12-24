@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ContactForm from "@/components/ContactForm";
 import BookingLink from "@/components/BookingLink";
 import ChatWidget, { ChatLink } from "@/components/ChatWidget";
 import { FOUNDER } from "@/lib/site";
 import Opening from "@/components/effects/Opening";
 
-export const metadata: Metadata = {
-  title: "Contact | Sacramento AI Agency",
+export const metadata: Metadata = pageMeta({
+  path: "/contact",
+  title: "Contact Tyler Capps in Sacramento | Sacramento AI Agency",
   description:
-    "Have a question that isn't about booking a call? Send us a note and we'll get back to you as soon as we can.",
-};
+    "Have a question that isn't about booking a call? Send us a note and a real person will read it. Sacramento AI Agency is based in Sacramento, CA.",
+});
 
 export default function ContactPage() {
   return (

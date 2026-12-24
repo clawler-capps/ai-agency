@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
 import { FOUNDER } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
+  path: "/trust",
   title: "Trust, Privacy & Terms | Sacramento AI Agency",
   description:
-    "How Sacramento AI Agency handles your data and your clients' data: privacy policy, terms, HIPAA, and which AI vendors see what.",
-};
+    "How Sacramento AI Agency handles your data and your clients' data: privacy policy, terms, HIPAA, and which AI vendors and outside services see what.",
+});
 
 // TODO(tyler): the privacy policy and terms have not had a legal review yet.
 const LAST_UPDATED = "November 5, 2026";

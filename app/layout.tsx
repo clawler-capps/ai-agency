@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/seo";
 import { DM_Sans, Space_Mono } from "next/font/google";
 import "./globals.css";
 import "./effects.css";
@@ -28,15 +29,10 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
   description:
-    "AI Leverage Assessments, 1:1 AI coaching, team Build Days, and embedded AI leadership for Sacramento businesses and larger teams. Measured in hours you get back.",
-  openGraph: {
-    title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
-    description:
-      "AI Leverage Assessments, 1:1 AI coaching, team Build Days, and embedded AI leadership, measured in hours you get back.",
-    type: "website",
-  },
+    "AI Leverage Assessments, 1:1 AI coaching, team Build Days, and embedded AI leadership for Sacramento businesses and larger teams, measured in hours you get back.",
 };
 
 export default function RootLayout({

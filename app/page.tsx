@@ -8,6 +8,15 @@ import Headshot from "@/components/Headshot";
 import CountUp from "@/components/effects/CountUp";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
 import { BUILD_DAY_FORMAT, FOUNDER } from "@/lib/site";
+import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
+
+export const metadata: Metadata = pageMeta({
+  path: "/",
+  title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
+  description:
+    "AI Leverage Assessments, 1:1 AI coaching, team Build Days, and embedded AI leadership for Sacramento businesses and larger teams, measured in hours you get back.",
+});
 
 // The page's one primary action, repeated: hero, end of The Problem, after the
 // proof, and the final section. The call lives in the nav and the 10x section.

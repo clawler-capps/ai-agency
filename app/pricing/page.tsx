@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import PricingCard from "@/components/PricingCard";
 import BookingLink from "@/components/BookingLink";
 import ChatWidget from "@/components/ChatWidget";
 import { BUILD_DAY_FORMAT } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Pricing | Sacramento AI Agency",
+export const metadata: Metadata = pageMeta({
+  path: "/pricing",
+  title: "AI Coaching and Assessment Pricing | Sacramento AI Agency",
   description:
-    "Start with a $997 AI Leverage Assessment. Then outcome-based AI coaching, team Build Days, and embedded AI leadership for Sacramento businesses and larger teams.",
-};
+    "Start with a $997 AI Leverage Assessment, then outcome-based AI coaching, team Build Days, and embedded AI leadership for Sacramento businesses and larger teams.",
+});
 
 // ── The Leverage Map: what the assessment deliverable contains ────────────────
 const planSections = [
