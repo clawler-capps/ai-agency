@@ -13,6 +13,9 @@ import Reveals from "@/components/effects/Reveals";
 import CursorRing from "@/components/effects/CursorRing";
 import SectionRail from "@/components/effects/SectionRail";
 import HeadingLetters from "@/components/effects/HeadingLetters";
+import HeadingSweep from "@/components/effects/HeadingSweep";
+import ReadingTile from "@/components/effects/ReadingTile";
+import ButtonNudge from "@/components/effects/ButtonNudge";
 import JsonLd from "@/components/JsonLd";
 import { siteSchema } from "@/lib/schema";
 
@@ -67,6 +70,10 @@ export default function RootLayout({
         <CursorRing />
         <SectionRail />
         <HeadingLetters />
+        {/* Touch screens */}
+        <HeadingSweep />
+        <ReadingTile />
+        <ButtonNudge />
         <Analytics />
         <GhlTracking />
       </body>

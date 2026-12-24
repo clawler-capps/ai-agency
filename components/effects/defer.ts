@@ -27,3 +27,20 @@ export function onFirstMouse(start: (first: PointerEvent) => () => void): () => 
     stop?.();
   };
 }
+
+// Runs `start` once the page is idle, on devices whose main input is a finger
+// and only when motion is welcome. The counterpart of onFirstMouse: a device
+// gets the mouse effects or the touch ones.
+export function onTouchScreen(start: () => () => void): () => void {
+  let stop: (() => void) | null = null;
+  const cancel = whenIdle(() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    stop = start();
+  });
+  return () => {
+    cancel();
+    stop?.();
+  };
+}

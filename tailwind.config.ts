@@ -6,6 +6,8 @@ const config: Config = {
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
+  // Hover colors only where there is a mouse. On touch they stick after a tap.
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

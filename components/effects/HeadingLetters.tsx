@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { onFirstMouse } from "./defer";
+import { HEADINGS, MIN_SIZE, STEPS, glyphs, openPaints, type Glyph } from "./letters";
 
 // "Letters that react to you": the letters of a large heading near the mouse
 // change color, fading off over a few letters and easing back when it leaves.
@@ -11,51 +12,22 @@ import { onFirstMouse } from "./defer";
 // the CSS Custom Highlight API over ranges of the existing text, so wrapping,
 // screen readers, copy, find and the server HTML are exactly as before.
 // Browsers without the API see ordinary headings.
-const HEADINGS = "main h1, main h2";
-const MIN_SIZE = 28; // px: page titles and big section headings only
-const STEPS = 4; // color steps between the heading's color and the accent
 const EASE = 0.22;
 
-// Which way a letter fades: ordinary letters on light or dark sections turn
-// orange, and letters already orange turn ink or paper. The names match the
-// ::highlight rules in effects.css.
-type Tone = "light" | "dark" | "ink" | "paper";
-const TONES: Tone[] = ["light", "dark", "ink", "paper"];
-
-type Letter = { range: Range; tone: Tone; x: number; y: number; now: number; goal: number };
+type Letter = Glyph & { x: number; y: number; now: number; goal: number };
 type Heading = { letters: Letter[]; size: number; measured: number };
 
-type Registry = Map<string, { add: (r: Range) => void; clear: () => void }>;
-
-const isAccent = (rgb: number[]) => rgb[0] > 200 && rgb[1] > 60 && rgb[1] < 130 && rgb[2] < 80;
-const rgbOf = (el: Element) => (getComputedStyle(el).color.match(/\d+/g) ?? []).map(Number);
-
 function measure(heading: Element): Heading {
-  const own = rgbOf(heading);
-  const light = own[0] + own[1] + own[2] > 450; // a heading on a dark section
-  const letters: Letter[] = [];
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
-  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-    const text = node.textContent ?? "";
-    const orange = isAccent(rgbOf(node.parentElement!));
-    const tone: Tone = orange ? (light ? "paper" : "ink") : light ? "dark" : "light";
-    let at = 0;
-    for (const char of Array.from(text)) {
-      const range = document.createRange();
-      range.setStart(node, at);
-      range.setEnd(node, (at += char.length));
-      if (!char.trim()) continue;
-      const box = range.getBoundingClientRect();
-      letters.push({
-        range,
-        tone,
-        x: box.left + box.width / 2 + window.scrollX,
-        y: box.top + box.height / 2 + window.scrollY,
-        now: 0,
-        goal: 0,
-      });
-    }
-  }
+  const letters = glyphs(heading).map((g) => {
+    const box = g.range.getBoundingClientRect();
+    return {
+      ...g,
+      x: box.left + box.width / 2 + window.scrollX,
+      y: box.top + box.height / 2 + window.scrollY,
+      now: 0,
+      goal: 0,
+    };
+  });
   return { letters, size: parseFloat(getComputedStyle(heading).fontSize), measured: performance.now() };
 }
 
@@ -63,22 +35,11 @@ export default function HeadingLetters() {
   const pathname = usePathname();
 
   useEffect(() => onFirstMouse((first) => {
-    const none = () => {};
-    const api = window as unknown as { Highlight?: new () => { add: (r: Range) => void; clear: () => void } };
-    const registry = (window.CSS as unknown as { highlights?: Registry })?.highlights;
-    const Highlight = api.Highlight;
-    if (!registry || !Highlight) return none;
+    const opened = openPaints();
+    if (!opened) return () => {};
+    const { paints, close } = opened;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-    const paints = new Map<string, InstanceType<typeof Highlight>>();
-    TONES.forEach((tone) => {
-      for (let step = 1; step <= STEPS; step++) {
-        const paint = new Highlight();
-        paints.set(`letters-${tone}-${step}`, paint);
-        registry.set(`letters-${tone}-${step}`, paint);
-      }
-    });
 
     let cache = new WeakMap<Element, Heading>();
     const lit = new Set<Heading>(); // headings with any color showing or coming
@@ -198,7 +159,7 @@ export default function HeadingLetters() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       document.documentElement.removeEventListener("pointerleave", onLeave);
-      paints.forEach((_, name) => registry.delete(name));
+      close();
     };
   }), [pathname]);
 
