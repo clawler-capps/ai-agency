@@ -4,6 +4,7 @@ import Headshot from "@/components/Headshot";
 import { BOOKING_EMBED_URL, BOOKING_URL } from "@/lib/booking";
 import { ASSESSMENT_CHECKOUT_LIVE, FOUNDER } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
+import BookingConversion from "@/components/BookingConversion";
 import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
@@ -24,6 +25,7 @@ export default function BookPage({ searchParams }: { searchParams: { for?: strin
   return (
     <div className="pt-20 bg-paper">
       <JsonLd data={breadcrumbs("Book a call", "/book")} />
+      <BookingConversion />
       <section className="section-padding bg-paper">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[20rem_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
           <div>
