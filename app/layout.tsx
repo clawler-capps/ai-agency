@@ -5,6 +5,7 @@ import "./globals.css";
 import "./effects.css";
 import SiteChrome from "@/components/SiteChrome";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
 import GhlTracking from "@/components/GhlTracking";
 import MagneticButtons from "@/components/effects/MagneticButtons";
 import PageTransitions from "@/components/effects/PageTransitions";
@@ -45,6 +46,19 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${dmSans.variable} ${spaceMono.variable}`}>
       <body>
+        {/* Google tag (gtag.js) */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-18653708490"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'AW-18653708490');
+          `}
+        </Script>
         <JsonLd data={siteSchema} />
         <SiteChrome>{children}</SiteChrome>
         <PageTransitions />
