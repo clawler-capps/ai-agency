@@ -35,6 +35,8 @@ const config: Config = {
         purple: {
           DEFAULT: "#8b5cf6",
           hover: "#7c3aed",
+          ink: "#6d28d9", // small purple text on light backgrounds
+          soft: "#a78bfa", // and on dark ones
           light: "#8b5cf61a",
           border: "#8b5cf640",
         },

@@ -99,7 +99,7 @@ body {
     @apply border-accent/30 bg-accent/light text-accent-ink;
   }
   .tier-purple {
-    @apply border-purple/border bg-purple/light text-purple;
+    @apply border-purple/border bg-purple/light text-purple-ink;
   }
 }
 

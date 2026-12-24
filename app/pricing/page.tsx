@@ -43,7 +43,7 @@ const planSections = [
     description:
       "Hours saved × $100/hr, counted per year. It's low on purpose, and real results are usually higher. Then a short list of what to do Monday so momentum starts the same week.",
     color: "border-purple-border bg-purple-light",
-    labelColor: "text-purple",
+    labelColor: "text-purple-ink",
   },
 ];
 
@@ -403,7 +403,7 @@ export default function PricingPage() {
       <section id="lead" data-section="Embedded Partner" className="section-padding bg-ink text-white">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-10">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-light border border-purple-border text-purple text-xs font-mono font-bold mb-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-purple-light border border-purple-border text-purple-soft text-xs font-mono font-bold mb-4">
               Lead
             </div>
             <h2 className="text-3xl sm:text-4xl font-black tracking-tight">

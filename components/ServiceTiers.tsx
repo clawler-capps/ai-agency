@@ -84,8 +84,8 @@ const tiers = [
     ctaHref: "/book",
     external: true,
     color: "border-purple-border",
-    badgeColor: "bg-purple-light text-purple border-purple-border",
-    ctaColor: "bg-purple hover:bg-purple-hover text-white",
+    badgeColor: "bg-purple-light text-purple-ink border-purple-border",
+    ctaColor: "bg-purple-hover hover:bg-purple-ink text-white",
   },
 ];
 
