@@ -31,7 +31,7 @@ const people = [
     after: "Dictating daily with a voice tool: 2 hrs/week back, confirmed. Then sponsoring the rollout to the team.",
   },
   {
-    role: "Utility & Gas Markets lead, 25 years in the industry",
+    role: "Market development lead, 25 years in the industry",
     before: "Assessed as the least AI-fluent person on the team.",
     after: "Built three reusable Skills and shipped the company's first AI-built board deck (about 12 hours down to 3), plus a live dashboard that flagged expired contracts on its first load.",
   },
@@ -123,7 +123,7 @@ export default function EnergyCaseSummary() {
             &ldquo;I couldn&apos;t have done this without these conversations. Never ever. I would
             still be banging around in the dark trying to find the lighter.&rdquo;
           </p>
-          <footer className="mt-2 text-xs font-mono text-muted uppercase">Utility &amp; Gas Markets lead</footer>
+          <footer className="mt-2 text-xs font-mono text-muted uppercase">Market development lead</footer>
         </blockquote>
 
         <h2 className="text-lg font-bold mb-2">What carried over to the rest of the company</h2>

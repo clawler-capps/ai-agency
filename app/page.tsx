@@ -147,7 +147,7 @@ const testimonials = [
   {
     quote:
       "This has been hugely helpful for me. I couldn't have done this without these conversations. Never ever. I would still be banging around in the dark trying to find the lighter.",
-    role: "Utility & Gas Markets lead",
+    role: "Market development lead",
     company: "25 years in the industry, North American energy company",
   },
   {
