@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
-import { FOUNDER } from "@/lib/site";
+import { FOUNDER, GUARANTEE } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 
@@ -14,7 +14,8 @@ export const metadata: Metadata = pageMeta({
 });
 
 // TODO(tyler): the privacy policy and terms have not had a legal review yet.
-const LAST_UPDATED = "November 5, 2026";
+const PRIVACY_UPDATED = "November 5, 2026";
+const TERMS_UPDATED = "December 26, 2026";
 
 // Which outside services see data, and what they see.
 const vendors = [
@@ -165,7 +166,7 @@ export default function TrustPage() {
           <p data-rise className="eyebrow mb-3">Privacy policy</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Privacy policy</h2>
           <p data-rise className="text-xs font-mono text-muted mb-6">
-            LAST UPDATED {LAST_UPDATED.toUpperCase()}
+            LAST UPDATED {PRIVACY_UPDATED.toUpperCase()}
           </p>
           <div data-rise-group className="space-y-5 text-sm text-ink/80 leading-relaxed">
             <div>
@@ -215,7 +216,7 @@ export default function TrustPage() {
           <p data-rise className="eyebrow mb-3">Terms</p>
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-2">Terms of use</h2>
           <p data-rise className="text-xs font-mono text-muted mb-6">
-            LAST UPDATED {LAST_UPDATED.toUpperCase()}
+            LAST UPDATED {TERMS_UPDATED.toUpperCase()}
           </p>
           <div data-rise-group className="space-y-5 text-sm text-ink/80 leading-relaxed">
             <div>
@@ -228,8 +229,7 @@ export default function TrustPage() {
             <div>
               <h3 className="font-bold text-ink mb-1">The AI Leverage Assessment</h3>
               <p>
-                $997 for the owner. If your Leverage Map doesn&apos;t identify at least 10× the
-                fee in annual value, you get your money back, as described on our{" "}
+                $997 for one leader. {GUARANTEE} See our{" "}
                 <Link href="/pricing#assess" className="underline underline-offset-2 hover:text-accent-ink">pricing page</Link>.
                 Full refund terms are in your engagement agreement.
               </p>
@@ -237,7 +237,7 @@ export default function TrustPage() {
             <div>
               <h3 className="font-bold text-ink mb-1">Paid engagements</h3>
               <p>
-                Coaching, Build Days, and embedded work run under a written agreement that
+                Coaching and builds run under a written agreement that
                 sets scope, fees, confidentiality, and data handling. If that agreement and
                 these terms disagree, the agreement wins.
               </p>
@@ -262,10 +262,10 @@ export default function TrustPage() {
       <section id="questions" data-section="Questions" className="section-padding bg-ink text-white">
         <div className="max-w-3xl mx-auto text-center">
           <h2 data-rise className="text-2xl sm:text-3xl font-black tracking-tight mb-4">Have a question about your data?</h2>
-          <p data-rise className="text-white/60 mb-6">Ask on a free 15-minute call, or read the FAQ.</p>
+          <p data-rise className="text-white/60 mb-6">Ask on a free 20-minute call, or read the FAQ.</p>
           <div data-rise className="flex flex-col sm:flex-row gap-3 justify-center">
-            <BookingLink location="trust" label="Book a free 15-min call →" className="btn-primary px-8 py-3">
-              Book a free 15-min call →
+            <BookingLink location="trust" label="Book a free 20-min call →" className="btn-primary px-8 py-3">
+              Book a free 20-min call →
             </BookingLink>
             <Link href="/#faq" className="inline-flex items-center justify-center px-8 py-3 rounded-xl font-semibold border border-white/20 hover:bg-white/5">
               Read the FAQ

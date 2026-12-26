@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Sacramento AI Agency",
     short_name: "Sac AI",
-    description: "AI coaching, assessments and Build Days in Sacramento.",
+    description: "AI coaching and assessments in Sacramento.",
     start_url: "/",
     display: "browser",
     background_color: "#f4f2ed",

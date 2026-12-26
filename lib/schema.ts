@@ -17,7 +17,7 @@ export const siteSchema = {
       logo: `${SITE_URL}/icon-512.png`,
       image: `${SITE_URL}/og.png`,
       description:
-        "AI coaching, assessments, Build Days and embedded AI leadership for owner-run businesses and teams inside larger companies.",
+        "AI coaching and assessments for owner-run businesses and teams inside larger companies.",
       email: FOUNDER.email,
       address: { "@type": "PostalAddress", addressLocality: "Sacramento", addressRegion: "CA", addressCountry: "US" },
       areaServed: [
@@ -83,14 +83,10 @@ const service = (name: string, anchor: string, price: object) => ({
   areaServed: { "@type": "City", name: "Sacramento" },
   offers: { "@type": "Offer", priceCurrency: "USD", ...price },
 });
-const spec = (p: object) => ({ priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", ...p } });
-
 export const servicesSchema = {
   "@context": "https://schema.org",
   "@graph": [
     service("AI Leverage Assessment", "assess", { price: 997 }),
     service("AI Fluency Coaching", "enable", { price: 1500 }),
-    service("AI Build Day", "build-day", spec({ minPrice: 15000, maxPrice: 85000 })),
-    service("Embedded AI Partner", "lead", spec({ minPrice: 15000, unitText: "month" })),
   ],
 };

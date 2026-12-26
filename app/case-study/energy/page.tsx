@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMeta({
   path: "/case-study/energy",
   title: "Energy Company AI Case Study | Sacramento AI Agency",
   description:
-    "Two-page case summary of an embedded AI engagement with a North American energy company: the approach, the scoreboard, and the hours realized.",
+    "Two-page case summary of an AI coaching engagement with a North American energy company: the approach, the scoreboard, and the hours realized.",
 });
 
 // Proven figures only, from the client's leverage scoreboard (see lib/site.ts PROOF
@@ -19,7 +19,7 @@ export const metadata: Metadata = pageMeta({
 // and update PROOF when more builds are validated.
 const headline = [
   { stat: `${PROOF.hoursPerWeek} hrs/wk`, label: "back each week, confirmed by the client" },
-  { stat: PROOF.dollarsPerYear, label: "a year in reclaimed time, at $100/hr" },
+  { stat: PROOF.dollarsPerYear, label: "a year at $100 an hour, an approximate value of the confirmed hours" },
   { stat: "2", label: "people coached to a confirmed win so far" },
   { stat: "12 → 3 hrs", label: "a board deck, the company's first AI-built work product" },
 ];
@@ -57,7 +57,7 @@ export default function EnergyCaseSummary() {
       <article data-rise-group className={`${page} mb-8 print:mb-0 break-after-page`}>
         <p className="eyebrow mb-2">Case summary · anonymized under NDA</p>
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight mb-2">
-          Embedded AI coaching for a North American energy company
+          AI coaching for a North American energy company
         </h1>
         <p className="text-muted mb-1">
           A division of a publicly traded energy company. Leaders in Growth &amp; Strategy,
@@ -136,11 +136,11 @@ export default function EnergyCaseSummary() {
         <div className="rounded-xl bg-paper print:bg-white border border-border p-5">
           <p className="font-bold mb-1">Run the same play on your team</p>
           <p className="text-sm text-ink/80 mb-3">
-            Start with a $997 AI Leverage Assessment, or a free 15-minute call.
+            Start with a $997 AI Leverage Assessment, or a free 20-minute call.
             sacramentoaiagency.com · tyler@sacramentoaiagency.com
           </p>
-          <BookingLink location="case-summary-call" label="Book a free 15-min call →" className="btn-primary px-6 py-3 print:hidden">
-            Book a free 15-min call →
+          <BookingLink location="case-summary-call" label="Book a free 20-min call →" className="btn-primary px-6 py-3 print:hidden">
+            Book a free 20-min call →
           </BookingLink>
         </div>
       </article>

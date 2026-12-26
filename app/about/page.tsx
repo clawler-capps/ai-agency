@@ -9,9 +9,9 @@ import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/about",
-  title: "About Tyler Capps, Energy Economist | Sacramento AI Agency",
+  title: "About Tyler Capps | Sacramento AI Agency",
   description:
-    "Tyler Capps is an MIT-trained engineer and energy economist in Sacramento who helps owners and teams hand repetitive work to AI and coaches their people.",
+    "Tyler Capps is an MIT-trained engineer in Sacramento who helps owners and teams hand repetitive work to AI and coaches their people.",
 });
 
 // Facts only. Sources: Tyler's resume (AI-OS/personal/resume/Tyler-Capps-Resume.md) and
@@ -28,17 +28,7 @@ const career = [
   {
     what: "MIT, Leaders for Global Operations fellow",
     detail:
-      "MBA from MIT Sloan and an MS in mechanical engineering, finished together in 2017, with a focus on energy and sustainability. Before that, a BS in mechanical engineering from UC San Diego, magna cum laude.",
-  },
-  {
-    what: "Energy economist and modeler",
-    detail:
-      "About 10 years of forecasts and cost-benefit studies for utilities and regulators across the U.S. and Canada. Lead modeler on efficiency and distributed-energy studies, promoted to associate director, and an expert witness in utility regulatory proceedings.",
-  },
-  {
-    what: "Software product lead",
-    detail:
-      "Ran product, contracts, and delivery for an energy-analytics software tool, moving Excel-based models into web software that utilities license.",
+      "MBA from MIT Sloan and an MS in mechanical engineering, finished together in 2017. Before that, a BS in mechanical engineering from UC San Diego, magna cum laude.",
   },
   {
     what: "Startup co-founder",
@@ -48,13 +38,10 @@ const career = [
 ];
 
 const skills = [
-  "Economic and financial modeling",
-  "Cost-benefit analysis",
-  "Forecasting",
   "Python and R",
   "Excel model design",
   "Building with AI assistants: projects, saved skills, scheduled tasks",
-  "Expert testimony and presenting to non-technical leaders",
+  "Presenting to non-technical leaders",
   "Product development",
 ];
 
@@ -87,10 +74,8 @@ export default function AboutPage() {
             </h1>
             <div className="space-y-4 text-lg text-muted leading-relaxed">
               <p>
-                I&apos;m an engineer and energy economist based in Sacramento. I started out
-                designing sensors for race cars and missiles, then spent {FOUNDER.energyYears} years
-                building the models utilities use to decide where hundreds of millions of
-                dollars go.
+                I&apos;m an engineer based in Sacramento. I started out designing sensors for
+                race cars and missiles.
               </p>
               <p>
                 I look at problems through a technical lens, and I like giving people their
@@ -102,8 +87,8 @@ export default function AboutPage() {
               <BookingLink location="about-snapshot" label="Get my free AI Snapshot →" href="/assessment" className="btn-primary px-6 py-3">
                 Get my free AI Snapshot →
               </BookingLink>
-              <BookingLink location="about-call" label="Book a free 15-min call" className="btn-secondary px-6 py-3">
-                Book a free 15-min call
+              <BookingLink location="about-call" label="Book a free 20-min call" className="btn-secondary px-6 py-3">
+                Book a free 20-min call
               </BookingLink>
             </div>
           </div>
@@ -160,8 +145,7 @@ export default function AboutPage() {
             <p className="text-white/80 leading-relaxed">
               At a North American energy company, two of the people I coached now get{" "}
               <strong className="text-white">{PROOF.hoursPerWeek} hours a week</strong> back, confirmed by
-              the client: about <strong className="text-white">{PROOF.dollarsPerYear} a year</strong> at
-              $100/hr. One of them went from the least AI-fluent person on his team to shipping
+              the client. That is <strong className="text-white">{PROOF.dollarLine}</strong>. One of them went from the least AI-fluent person on his team to shipping
               the company&apos;s first AI-built board deck.
             </p>
             <Link href="/case-study/energy" className="mt-4 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-accent">
@@ -176,14 +160,14 @@ export default function AboutPage() {
           <h2 className="text-3xl font-black text-ink tracking-tight mb-4">Start with your own numbers</h2>
           <p className="text-muted mb-8 leading-relaxed">
             The free Snapshot takes about 3 minutes and shows your top 3 AI time savers, with
-            dollars on each. Or book a 15-minute call and talk it through with me.
+            dollars on each. Or book a 20-minute call and talk it through with me.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <BookingLink location="about-final-snapshot" label="Get my free AI Snapshot →" href="/assessment" className="btn-primary px-8 py-4">
               Get my free AI Snapshot →
             </BookingLink>
-            <BookingLink location="about-final-call" label="Book a free 15-min call" className="btn-secondary px-8 py-4">
-              Book a free 15-min call
+            <BookingLink location="about-final-call" label="Book a free 20-min call" className="btn-secondary px-8 py-4">
+              Book a free 20-min call
             </BookingLink>
           </div>
         </div>

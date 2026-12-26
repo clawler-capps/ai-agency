@@ -7,7 +7,7 @@ import Link from "next/link";
 import Headshot from "@/components/Headshot";
 import CountUp from "@/components/effects/CountUp";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
-import { FOUNDER } from "@/lib/site";
+import { FOUNDER, GUARANTEE, PROOF } from "@/lib/site";
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -16,26 +16,22 @@ import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/",
-  title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
+  title: "Sacramento AI Agency | AI Coaching & Assessments",
   description:
-    "AI Leverage Assessments, 1:1 AI coaching, team Build Days and embedded AI leadership for Sacramento businesses and larger teams, measured in hours you get back.",
+    "AI Leverage Assessments and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
 });
 
 // The page's one primary action, repeated: hero, end of The Problem, after the
-// proof, and the final section. The call lives in the nav and the 10x section.
+// proof, and the final section. The call lives in the nav and the guarantee section.
 const SNAPSHOT_LABEL = "Get my free AI Snapshot →";
 
 // ── Proof numbers (anonymized, from live engagements) ─────────────────────────
+// Client-confirmed figures only.
 const proofStats = [
   {
-    stat: "$14,400/yr",
-    label: "median target per build",
-    detail: "set in the Leverage Assessment, time valued at $100/hr",
-  },
-  {
-    stat: "9–18 hrs/wk",
-    label: "targeted per leader in live engagements",
-    detail: "set by their AI Leverage Assessment, tracked on a scoreboard",
+    stat: `${PROOF.hoursPerWeek} hrs/wk`,
+    label: "saved across 2 people coached",
+    detail: `hours confirmed by the client; ${PROOF.dollarLine}`,
   },
   {
     stat: "12 hrs → 3 hrs",
@@ -121,10 +117,10 @@ const industries = [
     icon: "⚙️",
   },
   {
-    name: "Energy, Logistics & Industrials",
+    name: "Logistics and industrials",
     description:
-      "Plenty of operating data already flowing from fleets, SCADA, ERP, and CRM, with no AI on top of it yet. That's the opportunity.",
-    icon: "⚡",
+      "Plenty of operating data already flowing from fleets, ERP, and CRM, with no AI on top of it yet. That's the opportunity.",
+    icon: "🚚",
   },
   {
     name: "Growth-Stage & Enterprise Teams",
@@ -239,12 +235,10 @@ export default function HomePage() {
           <div>
             <p className="eyebrow mb-1">Who you&apos;re hiring</p>
             <p className="text-base sm:text-lg text-ink leading-relaxed">
-              I&apos;m {FOUNDER.name}. I spent {FOUNDER.energyYears} years building the models energy
-              companies use to decide where their money goes, after an MBA and an MS in
-              engineering at MIT.
+              I&apos;m {FOUNDER.name}. I have an MBA and an MS in engineering from MIT.
             </p>
             <p className="text-base sm:text-lg text-muted leading-relaxed">
-              Now I find the busywork eating your week, hand it to AI, and coach your team to
+              I find the busywork eating your week, hand it to AI, and coach your team to
               run it themselves.{" "}
               <Link href="/about" data-grow="headshot" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink whitespace-nowrap">
                 More about Tyler →
@@ -270,7 +264,7 @@ export default function HomePage() {
               after the client confirms the hours.
             </p>
           </div>
-          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-rise-group data-steps-back="tiles" className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {proofStats.map((p, i) => (
               <div key={i} className="card-hover p-5 sm:p-7">
                 <div className="text-3xl font-black text-accent mb-2">
@@ -285,7 +279,7 @@ export default function HomePage() {
             FIGURES FROM CURRENT CLIENT SCOREBOARDS · TIME VALUED AT A CONSERVATIVE $100/HR
           </p>
           <p data-rise className="mt-3 text-sm text-muted max-w-2xl">
-            Current engagements include an embedded partnership with a division of a
+            Current engagements include a partnership with a division of a
             publicly traded company, run under NDA, with a compliance review on
             everything executives see.{" "}
             <Link href="/case-study/energy" className="font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
@@ -436,36 +430,33 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ServiceTiers rungs={["Assess", "Enable"]} />
+      <ServiceTiers />
 
-      {/* The 10× Rule: the high-intent zone keeps the call */}
-      <section id="ten-x" data-section="The 10× Rule" className="section-padding bg-paper section-divider">
+      {/* Guarantee: the high-intent zone keeps the call */}
+      <section id="guarantee" data-section="Guarantee" className="section-padding bg-paper section-divider">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
-          <p className="eyebrow mb-4">The 10× Rule</p>
+          <p className="eyebrow mb-4">Money-back guarantee</p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-ink tracking-tight mb-5 text-balance">
-            If we can&apos;t find 10× the fee, don&apos;t hire us
+            Full refund if it&apos;s not worth it
           </h2>
           <p className="text-lg text-muted mb-6 leading-relaxed">
             The AI Leverage Assessment exists to prove value before you commit to
             anything. After one hour of conversation, your Leverage Map shows the few
             places AI will make a real difference for your business, using an
             off-the-shelf tool, a custom build, or a setup in the AI assistant you already use. It also shows where AI
-            won&apos;t help. If the map
-            doesn&apos;t identify at least 10× the $997 fee in annual value,{" "}
-            <strong className="text-ink">you get your money back</strong>.
+            won&apos;t help.
           </p>
           <p className="text-base text-ink font-semibold mb-8">
-            Bill $200/hr? Eight hours back a week is about $77,000 a year, for a $997
-            assessment.
+            {GUARANTEE}
           </p>
           <BookingLink
             location="ten-x"
-            label="Book a free 15-min call →"
+            label="Book a free 20-min call →"
             className="btn-secondary text-base px-10 py-4 inline-flex"
           >
-            Book a free 15-min call →
+            Book a free 20-min call →
           </BookingLink>
-          <p className="mt-4 text-xs text-muted font-mono">ONE HOUR · 10× IDENTIFIED OR YOUR MONEY BACK · MAP DELIVERED WITHIN DAYS</p>
+          <p className="mt-4 text-xs text-muted font-mono">ONE HOUR · MONEY-BACK GUARANTEE · MAP DELIVERED WITHIN 5 BUSINESS DAYS</p>
           <p className="mt-5 text-sm">
             <BookingLink
               location="ten-x-snapshot"
@@ -507,9 +498,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Team rungs, below the fold for owner-run visitors (full ladder on /pricing) */}
-      <ServiceTiers rungs={["Deploy", "Lead"]} variant="teams" />
-
       {/* Final CTA */}
       <section id="quick-win" data-section="AI quick win" className="section-padding bg-ink text-white">
         <div data-rise-group className="max-w-3xl mx-auto text-center">
@@ -535,10 +523,10 @@ export default function HomePage() {
           <p className="mt-5 text-sm">
             <BookingLink
               location="final-call"
-              label="Or book a free 15-min call →"
+              label="Or book a free 20-min call →"
               className="font-semibold text-white underline underline-offset-4 hover:text-accent transition-colors"
             >
-              Or book a free 15-min call →
+              Or book a free 20-min call →
             </BookingLink>
           </p>
         </div>

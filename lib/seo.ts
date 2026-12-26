@@ -8,7 +8,7 @@ const SHARE_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Sacramento AI Agency: AI coaching, assessments and Build Days",
+  alt: "Sacramento AI Agency: AI coaching and assessments",
 };
 
 // Title, description, canonical, Open Graph and Twitter tags for one page.

@@ -63,11 +63,11 @@ export default function Navbar() {
           <div className="flex items-center gap-1 md:gap-3 ml-auto md:ml-0">
             <BookingLink
               location="nav"
-              label="Book a free 15-min call"
+              label="Book a free 20-min call"
               className="inline-flex items-center justify-center rounded-lg bg-ink text-white font-semibold hover:bg-ink/85 transition-colors text-[11px] leading-tight px-2.5 py-1.5 max-w-[7rem] text-center md:text-sm md:max-w-none md:px-4 md:py-2 md:rounded-xl"
             >
-              {/* Non-breaking hyphen so phones wrap as "Book a free / 15-min call" */}
-              Book a free 15‑min call
+              {/* Non-breaking hyphen so phones wrap as "Book a free / 20-min call" */}
+              Book a free 20‑min call
             </BookingLink>
           </div>
 

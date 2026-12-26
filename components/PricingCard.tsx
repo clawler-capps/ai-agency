@@ -1,6 +1,6 @@
 import Link from "next/link";
 import BookingLink from "@/components/BookingLink";
-import { ASSESSMENT_CHECKOUT_URL } from "@/lib/site";
+import { ASSESSMENT_CHECKOUT_URL, GUARANTEE, TEAM_LINE } from "@/lib/site";
 
 interface PricingCardProps {
   showBookingButton?: boolean;
@@ -28,27 +28,24 @@ export default function PricingCard({ showBookingButton = true }: PricingCardPro
       <div className="flex items-end justify-between mb-6">
         <div>
           <h2 className="text-2xl font-bold text-ink">AI Leverage Assessment</h2>
-          <p className="text-sm text-muted mt-1">One-time · start with just you, add team members later</p>
+          <p className="text-sm text-muted mt-1">One-time</p>
         </div>
         <div className="text-right">
           <div className="text-4xl font-black text-ink">$997</div>
-          <div className="text-xs text-muted font-mono">for the owner</div>
+          <div className="text-xs text-muted font-mono">for one leader</div>
         </div>
       </div>
 
       <p className="text-muted text-sm leading-relaxed mb-6 pb-6 border-b border-border">
         A clear picture of where AI saves your team the most time and money, with ROI
         numbers you can defend, before you spend a dollar on tools.{" "}
-        <strong className="text-ink">At least 10× the fee identified in annual value,
-        or your money back.</strong>
+        <strong className="text-ink">{GUARANTEE}</strong>
       </p>
 
       <div className="mb-6 p-4 rounded-xl bg-paper border border-border">
-        <p className="text-sm text-ink font-semibold">Add team members later</p>
+        <p className="text-sm text-ink font-semibold">Teams</p>
         <p className="text-sm text-muted mt-1">
-          The $997 covers the owner. Small teams don&apos;t multiply it by headcount:
-          add people once your own map shows it&apos;s worth it, with group discounts
-          and a kickoff workshop for teams and divisions.
+          The $997 covers one leader. {TEAM_LINE}
         </p>
       </div>
 
@@ -75,14 +72,14 @@ export default function PricingCard({ showBookingButton = true }: PricingCardPro
             </BookingLink>
             <BookingLink
               location="pricing-assess"
-              label="Start with a free 15-min call →"
+              label="Start with a free 20-min call →"
               className="block w-full py-4 rounded-xl text-base font-semibold border border-ink/20 text-ink hover:border-ink/40 hover:bg-ink/5 text-center transition-colors"
             >
-              Start with a free 15-min call
+              Start with a free 20-min call
             </BookingLink>
           </div>
           <p className="mt-3 text-xs text-muted text-center font-mono">
-            $997 FOR THE OWNER · 10× OR YOUR MONEY BACK · PLAN DELIVERED WITHIN DAYS OF YOUR INTERVIEW
+            $997 FOR ONE LEADER · MONEY-BACK GUARANTEE · PLAN DELIVERED WITHIN 5 BUSINESS DAYS OF YOUR INTERVIEW
           </p>
         </>
       ) : (

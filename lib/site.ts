@@ -5,9 +5,6 @@ export const FOUNDER = {
   name: "Tyler Capps",
   // From Tyler's resume: MBA, MIT Sloan + SM Mechanical Engineering, MIT (LGO fellow, 2017).
   credentials: "MIT MBA and MS",
-  // Tyler's own words in his Aug 2026 client pitch: "economic modeling in the energy
-  // industry for, like, the last 10 years" (PG&E 2016 → Guidehouse → Integral Analytics).
-  energyYears: "10",
   city: "Sacramento, CA",
   email: "tyler@sacramentoaiagency.com",
   // TODO(tyler): business phone to publish. Hidden on /contact while null.
@@ -27,8 +24,12 @@ const checkout = process.env.NEXT_PUBLIC_ASSESSMENT_CHECKOUT_URL?.trim();
 export const ASSESSMENT_CHECKOUT_URL: string = checkout || "/book?for=assessment";
 export const ASSESSMENT_CHECKOUT_LIVE = Boolean(checkout);
 
-// The one Build Day description used everywhere (homepage, Pricing, FAQ).
-export const BUILD_DAY_FORMAT = "two in-person half-days";
+// Offer wording approved 2026-12-26. Use these so every page says the same thing.
+// public/llms.txt repeats both by hand.
+export const GUARANTEE =
+  "If your Leverage Map doesn't show at least three changes you think are worth making, tell me within 14 days of getting it and you get a full refund.";
+export const TEAM_LINE =
+  "Teams of up to 4 are $3,500, with a 60-minute group readout, and $750 for each added person.";
 
 // Proven results from the current energy-company engagement. Source:
 // AI-OS/agency/clients/2_Active/Certarus/leverage-scoreboard.html (+ .md), last
@@ -42,5 +43,7 @@ export const PROOF = {
   label: "North American energy company · 2 people coached",
   hoursPerWeek: "2.75",
   dollarsPerYear: "$13,200",
+  // The only way the dollar figure is written in page copy.
+  dollarLine: "about $13,200 a year at $100 an hour",
   asOf: "August 21, 2026",
 };

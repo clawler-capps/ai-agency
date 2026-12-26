@@ -1035,7 +1035,7 @@ export default function AssessmentForm() {
                 <div className="mt-5 pt-4 border-t border-border text-center">
                   <p className="text-sm text-ink/80 mb-1">Want the full picture?</p>
                   <Link href="/book" className="text-sm font-semibold text-accent-ink underline">
-                    Book a free 15-minute call →
+                    Book a free 20-minute call →
                   </Link>
                 </div>
               </div>
@@ -1052,13 +1052,13 @@ export default function AssessmentForm() {
                 {isQualified ? "You're ready. Let's scope your first project." : "A short quiz found this much. A real conversation finds more."}
               </h3>
               <p className="text-ink/80 mb-6 leading-relaxed">
-                Book a free 15-minute call and we&apos;ll walk through your numbers and the
+                Book a free 20-minute call and we&apos;ll walk through your numbers and the
                 fastest first step for your business.
               </p>
               <Link href="/book" className="btn-primary w-full text-base py-4">
-                Book My Free 15-Minute Call →
+                Book My Free 20-Minute Call →
               </Link>
-              <p className="mt-3 text-xs text-muted font-mono text-center">15 MIN · FREE · A CONVERSATION ABOUT YOUR NUMBERS</p>
+              <p className="mt-3 text-xs text-muted font-mono text-center">20 MIN · FREE · A CONVERSATION ABOUT YOUR NUMBERS</p>
               <p className="mt-4 text-center text-sm">
                 <a
                   href={ASSESSMENT_CHECKOUT_URL}

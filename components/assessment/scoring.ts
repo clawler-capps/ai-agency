@@ -58,7 +58,7 @@ const PILLAR_NARRATIVES: Record<Pillar, [string, string, string, string]> = {
     "Strong executive commitment. You're set up to run several AI projects at once.",
   ],
   vertical: [
-    "No specific use case yet. A 30-minute discovery would identify your top 3 candidates.",
+    "No specific use case yet.",
     "Some directional ideas. Sharpening them into a prioritized list is the next step.",
     "Clear candidate workflows. Ready to scope a first build.",
     "You know exactly what you want to automate. Time to build.",

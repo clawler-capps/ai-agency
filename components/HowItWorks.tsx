@@ -23,7 +23,7 @@ const steps = [
   },
   {
     step: "3",
-    title: "Lead",
+    title: "Run",
     name: "It keeps paying off",
     description:
       "What you build keeps saving time every week without more work from you.",

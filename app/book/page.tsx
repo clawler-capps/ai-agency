@@ -8,9 +8,9 @@ import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = pageMeta({
   path: "/book",
-  title: "Book a free 15-minute call | Sacramento AI Agency",
+  title: "Book a free 20-minute call | Sacramento AI Agency",
   description:
-    "Pick a time for a free 15-minute call with Tyler Capps. No pitch, just a look at where AI can save you time and what a first build would cost and save.",
+    "Pick a time for a free 20-minute call with Tyler Capps. No pressure, just a look at where AI can save you time and what a first build would cost and save.",
 });
 
 const covers = [
@@ -27,9 +27,9 @@ export default function BookPage({ searchParams }: { searchParams: { for?: strin
       <section className="section-padding bg-paper">
         <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-[20rem_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
           <div>
-            <p className="eyebrow mb-4">Free · 15 minutes · No pitch</p>
+            <p className="eyebrow mb-4">Free · 20 minutes · No pressure</p>
             <h1 className="text-3xl sm:text-4xl font-black text-ink tracking-tight mb-5">
-              {forAssessment ? "Book your AI Leverage Assessment" : "Book a free 15-minute call"}
+              {forAssessment ? "Book your AI Leverage Assessment" : "Book a free 20-minute call"}
             </h1>
             {forAssessment && !ASSESSMENT_CHECKOUT_LIVE && (
               <p className="mb-5 text-sm text-ink/80 leading-relaxed">

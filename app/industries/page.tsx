@@ -87,14 +87,14 @@ const industries: Industry[] = [
 
 const roleExamples = [
   {
-    role: "Business development lead (utility & gas markets)",
+    role: "Business development lead",
     built: "A reusable Skill that turns his notes into the quarterly board deck, plus a live contract dashboard and a weekly-update Skill.",
-    result: "Board deck: about 12 hours down to 3. 0.75 hrs/week confirmed ($3,600/yr).",
+    result: "Board deck: about 12 hours down to 3. 0.75 hrs/week confirmed.",
   },
   {
     role: "Strategy lead",
     built: "Daily dictation in place of typing for updates, emails, and notes.",
-    result: "2 hrs/week confirmed ($9,600/yr).",
+    result: "2 hrs/week confirmed.",
   },
   {
     role: "Finance / financial-modeling lead",
@@ -186,7 +186,7 @@ export default function IndustriesPage() {
             ))}
           </div>
           <p data-rise className="mt-4 text-xs text-muted">
-            Hours count only after the client confirms them, valued at $100/hr. As of {PROOF.asOf}.
+            Hours count only after the client confirms them. As of {PROOF.asOf}.
           </p>
         </div>
       </section>
@@ -199,8 +199,8 @@ export default function IndustriesPage() {
             <BookingLink location="industries-snapshot" label="Get my free AI Snapshot →" href="/assessment" className="btn-primary px-8 py-4">
               Get my free AI Snapshot →
             </BookingLink>
-            <BookingLink location="industries-call" label="Book a free 15-min call" className="inline-flex items-center justify-center px-8 py-4 rounded-xl font-semibold border border-white/20 hover:bg-white/5">
-              Book a free 15-min call
+            <BookingLink location="industries-call" label="Book a free 20-min call" className="inline-flex items-center justify-center px-8 py-4 rounded-xl font-semibold border border-white/20 hover:bg-white/5">
+              Book a free 20-min call
             </BookingLink>
           </div>
         </div>

@@ -309,7 +309,7 @@ function renderEmail(contact: Contact, input: SnapshotInput, r: Report): { subje
       ? "You're ready. Let's scope your first project."
       : "A short quiz found this much. A real conversation finds more.";
   const ctaBody =
-    "Book a free 15-minute call and we'll walk through your numbers and the fastest first step for your business.";
+    "Book a free 20-minute call and we'll walk through your numbers and the fastest first step for your business.";
   // Same pages the site uses: our /book page (calendar embed) and the Assessment checkout.
   const bookUrl = `${SITE_URL}/book`;
   const costLine = input.annualSalary
@@ -359,7 +359,7 @@ function renderEmail(contact: Contact, input: SnapshotInput, r: Report): { subje
     "",
     ctaHeading.toUpperCase(),
     ctaBody,
-    `Book your free 15-minute call: ${bookUrl}`,
+    `Book your free 20-minute call: ${bookUrl}`,
     `Or skip ahead and book the $997 AI Leverage Assessment: ${assessmentUrl}`,
     "",
     "Questions? Just reply to this email. It comes straight to me.",
@@ -414,7 +414,7 @@ ${opps
 <div style="background:#fdeee7;border:1px solid #f3c3ad;border-radius:12px;padding:16px 18px;margin:0 0 24px">
 <p style="margin:0 0 6px;font-weight:800;font-size:18px">${e(ctaHeading)}</p>
 <p style="margin:0 0 10px">${e(ctaBody)}</p>
-<p style="margin:0 0 4px">${btn(bookUrl, "Book your free 15-minute call", true)}</p>
+<p style="margin:0 0 4px">${btn(bookUrl, "Book your free 20-minute call", true)}</p>
 <p style="margin:0;font-size:13px"><a href="${e(assessmentUrl)}" style="color:#555">Or skip ahead and book the $997 AI Leverage Assessment</a></p>
 </div>
 <p>Questions? Just reply to this email. It comes straight to me.</p>

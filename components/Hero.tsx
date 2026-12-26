@@ -5,7 +5,7 @@ import Headshot from "@/components/Headshot";
 import Opening from "@/components/effects/Opening";
 import Words from "@/components/effects/Words";
 import { NUMBER_LINES } from "@/components/effects/lines";
-import { FOUNDER, PROOF } from "@/lib/site";
+import { FOUNDER, GUARANTEE, PROOF } from "@/lib/site";
 
 // What the free AI Snapshot gives, so the bullets match the button under them.
 const bullets = [
@@ -75,7 +75,7 @@ export default function Hero() {
               <p className="eyebrow mb-1">Who you&apos;ll work with</p>
               <p className="text-lg font-black text-ink">{FOUNDER.name}</p>
               <p className="text-sm text-muted leading-relaxed">
-                {FOUNDER.credentials} · {FOUNDER.energyYears} years of energy modeling · based in Sacramento
+                {FOUNDER.credentials} · based in Sacramento
               </p>
               <Link href="/about" data-grow="headshot" className="mt-2 inline-block text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent-ink">
                 More about Tyler →
@@ -120,9 +120,9 @@ export default function Hero() {
               </div>
             </div>
             <p className="text-2xl font-black text-accent">
-              {PROOF.hoursPerWeek} hrs/week back · {PROOF.dollarsPerYear}/yr
+              {PROOF.hoursPerWeek} hrs/week back
             </p>
-            <p className="mt-1 text-xs text-muted">Confirmed by the client, valued at $100/hr.</p>
+            <p className="mt-1 text-xs text-muted">Hours confirmed by the client. That is {PROOF.dollarLine}.</p>
             <p className="mt-3 text-xs text-muted font-mono uppercase tracking-wide">{PROOF.label}</p>
           </div>
         </div>
@@ -132,8 +132,7 @@ export default function Hero() {
           That&apos;s how we work: build one system once and let it carry the load.
           Ready for the full hour? The{" "}
           <strong className="font-semibold text-ink">AI Leverage Assessment</strong>{" "}
-          is $997 for the owner. If we can&apos;t find 10× that in annual value, you get
-          your money back.
+          is $997 for one leader. {GUARANTEE}
         </p>
       </div>
     </section>

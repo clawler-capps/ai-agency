@@ -29,8 +29,6 @@ export default function Footer() {
               {[
                 { href: "/pricing#assess", label: "AI Leverage Assessment" },
                 { href: "/pricing#enable", label: "AI Fluency Coaching" },
-                { href: "/pricing#build-day", label: "AI Build Day" },
-                { href: "/pricing#lead", label: "Embedded AI Partner" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className="text-sm text-white/60 hover:text-white transition-colors">
@@ -49,10 +47,10 @@ export default function Footer() {
               <li>
                 <BookingLink
                   location="footer"
-                  label="Book a free 15-min call"
+                  label="Book a free 20-min call"
                   className="text-sm text-white/60 hover:text-white transition-colors"
                 >
-                  Book a free 15-min call
+                  Book a free 20-min call
                 </BookingLink>
               </li>
               <li>

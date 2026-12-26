@@ -36,9 +36,9 @@ const spaceMono = Space_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Sacramento AI Agency | AI Coaching, Assessments & Build Days",
+  title: "Sacramento AI Agency | AI Coaching & Assessments",
   description:
-    "AI Leverage Assessments, 1:1 AI coaching, team Build Days and embedded AI leadership for Sacramento businesses and larger teams, measured in hours you get back.",
+    "AI Leverage Assessments and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
 };
 
 export default function RootLayout({

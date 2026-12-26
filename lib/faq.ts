@@ -1,5 +1,4 @@
 // Shown on the homepage and repeated word for word in its FAQPage data.
-import { BUILD_DAY_FORMAT } from "@/lib/site";
 
 export const faqs = [
   {
@@ -8,15 +7,15 @@ export const faqs = [
   },
   {
     q: "I'm brand new to AI. Will I be lost?",
-    a: "No. We start from zero and only recommend tools you can actually use. Most clients find a quick win they can run themselves the same week.",
+    a: "No. We start from zero and only recommend tools you can actually use.",
   },
   {
     q: "How long does it take?",
-    a: "The AI Leverage Assessment is a one-hour interview per person, with your Leverage Map delivered within days. Coaching runs weekly, and most people ship their first real build within the first few sessions.",
+    a: "The AI Leverage Assessment is a one-hour interview per person, with your Leverage Map delivered within 5 business days. Coaching is three working sessions.",
   },
   {
     q: "What kinds of businesses do you work with?",
-    a: "Owner-operated and mid-market businesses in the Sacramento region (construction, real estate, professional services, healthcare, agriculture, and franchises), plus divisions of mid-size and enterprise companies (energy, logistics, industrials) with real operating data flowing and no AI capability on top of it yet. If your team is doing repetitive manual work, you're a fit.",
+    a: "Owner-operated and mid-market businesses in the Sacramento region (construction, real estate, professional services, healthcare, agriculture, and franchises), plus divisions of mid-size and enterprise companies (logistics, industrials) with real operating data flowing and no AI capability on top of it yet. If your team is doing repetitive manual work, you're a fit.",
   },
   {
     q: "What if I don't implement anything after the assessment?",
@@ -33,10 +32,6 @@ export const faqs = [
   },
   {
     q: "We're a public company. How do you handle data, security, and compliance?",
-    a: "Your data stays in your accounts, and a human checks anything before it goes to a client. Everything is built under your access controls and approved tools, so nothing leaves your systems. NDAs are standard, and embedded engagements include a written governance framework for your division as a named deliverable.",
-  },
-  {
-    q: "Do you run on-site events?",
-    a: `Yes. The AI Build Day is ${BUILD_DAY_FORMAT} where every person on your team ships a real tool for their own real problem, with your own people (the ones we trained first) coaching alongside me. Every tool leaves as a saved, reusable recipe your team keeps using.`,
+    a: "Your data stays in your accounts, and a human checks anything before it goes to a client. Everything is built under your access controls and approved tools, so nothing leaves your systems. NDAs are standard.",
   },
 ];
