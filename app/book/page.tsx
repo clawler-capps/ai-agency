@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 
 const covers = [
   "Where your week goes, and the one or two tasks AI can take off it first",
-  "Whether the $997 AI Leverage Assessment is worth it for you right now, honestly",
+  "Whether the $997 Best-Return Business Case is worth it for you right now, honestly",
   "What a first build would cost and save, in plain numbers",
 ];
 
@@ -29,11 +29,11 @@ export default function BookPage({ searchParams }: { searchParams: { for?: strin
           <div>
             <p className="eyebrow mb-4">Free · 20 minutes · No pressure</p>
             <h1 className="text-3xl sm:text-4xl font-black text-ink tracking-tight mb-5">
-              {forAssessment ? "Book your AI Leverage Assessment" : "Book a free 20-minute call"}
+              {forAssessment ? "Book your Best-Return Business Case" : "Book a free 20-minute call"}
             </h1>
             {forAssessment && !ASSESSMENT_CHECKOUT_LIVE && (
               <p className="mb-5 text-sm text-ink/80 leading-relaxed">
-                Pick a time below for your first call. We&apos;ll confirm the Assessment and
+                Pick a time below for your first call. We&apos;ll confirm your business case and
                 how to pay on the call.
                 {/* TODO(tyler): Stripe Payment Link (NEXT_PUBLIC_ASSESSMENT_CHECKOUT_URL) */}
               </p>

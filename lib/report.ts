@@ -310,7 +310,7 @@ function renderEmail(contact: Contact, input: SnapshotInput, r: Report): { subje
       : "A short quiz found this much. A real conversation finds more.";
   const ctaBody =
     "Book a free 20-minute call and we'll walk through your numbers and the fastest first step for your business.";
-  // Same pages the site uses: our /book page (calendar embed) and the Assessment checkout.
+  // Same pages the site uses: our /book page (calendar embed) and the business case checkout.
   const bookUrl = `${SITE_URL}/book`;
   const costLine = input.annualSalary
     ? `Hourly cost: ${salaryMath(input.annualSalary)} (annual salary ÷ 2,080 hours).`
@@ -360,7 +360,7 @@ function renderEmail(contact: Contact, input: SnapshotInput, r: Report): { subje
     ctaHeading.toUpperCase(),
     ctaBody,
     `Book your free 20-minute call: ${bookUrl}`,
-    `Or skip ahead and book the $997 AI Leverage Assessment: ${assessmentUrl}`,
+    `Or skip ahead and book the $997 Best-Return Business Case: ${assessmentUrl}`,
     "",
     "Questions? Just reply to this email. It comes straight to me.",
     "",
@@ -415,7 +415,7 @@ ${opps
 <p style="margin:0 0 6px;font-weight:800;font-size:18px">${e(ctaHeading)}</p>
 <p style="margin:0 0 10px">${e(ctaBody)}</p>
 <p style="margin:0 0 4px">${btn(bookUrl, "Book your free 20-minute call", true)}</p>
-<p style="margin:0;font-size:13px"><a href="${e(assessmentUrl)}" style="color:#555">Or skip ahead and book the $997 AI Leverage Assessment</a></p>
+<p style="margin:0;font-size:13px"><a href="${e(assessmentUrl)}" style="color:#555">Or skip ahead and book the $997 Best-Return Business Case</a></p>
 </div>
 <p>Questions? Just reply to this email. It comes straight to me.</p>
 <p>Tyler Capps<br>Sacramento AI Agency</p>

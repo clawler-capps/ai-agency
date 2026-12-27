@@ -27,7 +27,7 @@ export default function PricingCard({ showBookingButton = true }: PricingCardPro
 
       <div className="flex items-end justify-between mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-ink">AI Leverage Assessment</h2>
+          <h2 className="text-2xl font-bold text-ink">Best-Return Business Case</h2>
           <p className="text-sm text-muted mt-1">One-time</p>
         </div>
         <div className="text-right">
@@ -64,11 +64,11 @@ export default function PricingCard({ showBookingButton = true }: PricingCardPro
             <BookingLink
               location="pricing-assess-buy"
               magnetic
-              label="Book the Assessment"
+              label="Book your business case"
               href={ASSESSMENT_CHECKOUT_URL}
               className="block w-full py-4 rounded-xl text-base font-semibold bg-green hover:bg-green-hover text-white text-center transition-colors"
             >
-              Book the Assessment →
+              Book your business case →
             </BookingLink>
             <BookingLink
               location="pricing-assess"

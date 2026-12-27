@@ -18,7 +18,7 @@ export const metadata: Metadata = pageMeta({
   path: "/",
   title: "Sacramento AI Agency | AI Coaching & Assessments",
   description:
-    "AI Leverage Assessments and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
+    "The Best-Return Business Case (an AI assessment) and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
 });
 
 // The page's one primary action, repeated: hero, end of The Problem, after the
@@ -260,7 +260,7 @@ export default function HomePage() {
               From live engagements
             </h2>
             <p className="mt-4 text-lg text-muted max-w-2xl leading-relaxed">
-              Targets are set in each Leverage Assessment. A build counts as realized only
+              Targets are set in each business case. A build counts as realized only
               after the client confirms the hours.
             </p>
           </div>
@@ -440,8 +440,8 @@ export default function HomePage() {
             Full refund if it&apos;s not worth it
           </h2>
           <p className="text-lg text-muted mb-6 leading-relaxed">
-            The AI Leverage Assessment exists to prove value before you commit to
-            anything. After one hour of conversation, your Leverage Map shows the few
+            The Best-Return Business Case exists to prove value before you commit to
+            anything. After one hour of conversation, your business case shows the few
             places AI will make a real difference for your business, using an
             off-the-shelf tool, a custom build, or a setup in the AI assistant you already use. It also shows where AI
             won&apos;t help.
@@ -456,7 +456,7 @@ export default function HomePage() {
           >
             Book a free 20-min call →
           </BookingLink>
-          <p className="mt-4 text-xs text-muted font-mono">ONE HOUR · MONEY-BACK GUARANTEE · MAP DELIVERED WITHIN 5 BUSINESS DAYS</p>
+          <p className="mt-4 text-xs text-muted font-mono">ONE HOUR · MONEY-BACK GUARANTEE · PLAN DELIVERED WITHIN 5 BUSINESS DAYS</p>
           <p className="mt-5 text-sm">
             <BookingLink
               location="ten-x-snapshot"

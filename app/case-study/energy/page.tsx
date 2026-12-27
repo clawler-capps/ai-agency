@@ -88,9 +88,9 @@ export default function EnergyCaseSummary() {
 
         <h2 className="text-lg font-bold mb-2">What we did</h2>
         <ol className="text-sm text-ink/80 leading-relaxed space-y-2 list-decimal pl-5 mb-5">
-          <li><strong>AI Leverage Assessment for each leader.</strong> A one-hour interview each, then a ranked map of where their hours go and what AI could take off the list, with an hours-per-week target on every item.</li>
+          <li><strong>Best-Return Business Case for each leader.</strong> A one-hour interview each, then a ranked map of where their hours go and what AI could take off the list, with an hours-per-week target on every item.</li>
           <li><strong>One-on-one coaching on their own work.</strong> Each person built tools for their real weekly tasks. Work done more than once became a reusable Skill.</li>
-          <li><strong>A shared scoreboard.</strong> Targets from the Assessments sit next to realized hours. A build only counts once the person confirms the hours it saves in practice.</li>
+          <li><strong>A shared scoreboard.</strong> Targets from the business cases sit next to realized hours. A build only counts once the person confirms the hours it saves in practice.</li>
         </ol>
 
         <h2 className="text-lg font-bold mb-2">How the hours are counted</h2>
@@ -136,7 +136,7 @@ export default function EnergyCaseSummary() {
         <div className="rounded-xl bg-paper print:bg-white border border-border p-5">
           <p className="font-bold mb-1">Run the same play on your team</p>
           <p className="text-sm text-ink/80 mb-3">
-            Start with a $997 AI Leverage Assessment, or a free 20-minute call.
+            Start with a $997 Best-Return Business Case, or a free 20-minute call.
             sacramentoaiagency.com · tyler@sacramentoaiagency.com
           </p>
           <BookingLink location="case-summary-call" label="Book a free 20-min call →" className="btn-primary px-6 py-3 print:hidden">

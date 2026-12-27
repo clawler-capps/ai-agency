@@ -1065,7 +1065,7 @@ export default function AssessmentForm() {
                   {...(ASSESSMENT_CHECKOUT_URL.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                   className="text-muted underline hover:text-ink"
                 >
-                  Or skip ahead and book the $997 AI Leverage Assessment
+                  Or skip ahead and book the $997 Best-Return Business Case
                 </a>
               </p>
             </div>

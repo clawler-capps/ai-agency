@@ -7,7 +7,7 @@ const steps = [
     name: "We find your leverage",
     description:
       "You walk us through your week in a plain conversation. We find where AI saves you the most time.",
-    outcome: "Your Leverage Map, a one-page ranked plan of what to automate first and what each fix is worth per year.",
+    outcome: "Your business case, a one-page ranked plan of what to automate first and what each fix is worth per year.",
     color: "text-green border-green-border bg-green-light",
     labelColor: "text-green",
   },

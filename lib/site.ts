@@ -16,10 +16,10 @@ export const FOUNDER = {
   headshotPortrait: "/tyler-headshot-portrait.jpg",
 };
 
-// TODO(tyler): Stripe Payment Link for the $997 AI Leverage Assessment (or a
+// TODO(tyler): Stripe Payment Link for the $997 Best-Return Business Case (or a
 // deposit). Set NEXT_PUBLIC_ASSESSMENT_CHECKOUT_URL on Vercel, e.g.
 // https://buy.stripe.com/… It's read at build time, so redeploy after setting it.
-// Until it's set, "Book the Assessment" goes to /book?for=assessment.
+// Until it's set, "Book your business case" goes to /book?for=assessment.
 const checkout = process.env.NEXT_PUBLIC_ASSESSMENT_CHECKOUT_URL?.trim();
 export const ASSESSMENT_CHECKOUT_URL: string = checkout || "/book?for=assessment";
 export const ASSESSMENT_CHECKOUT_LIVE = Boolean(checkout);
@@ -27,7 +27,7 @@ export const ASSESSMENT_CHECKOUT_LIVE = Boolean(checkout);
 // Offer wording approved 2026-12-26. Use these so every page says the same thing.
 // public/llms.txt repeats both by hand.
 export const GUARANTEE =
-  "If your Leverage Map doesn't show at least three changes you think are worth making, tell me within 14 days of getting it and you get a full refund.";
+  "If your business case doesn't show at least three changes you think are worth making, tell me within 14 days of getting it and you get a full refund.";
 export const TEAM_LINE =
   "Teams of up to 4 are $3,500, with a 60-minute group readout, and $750 for each added person.";
 

@@ -11,7 +11,7 @@ export const faqs = [
   },
   {
     q: "How long does it take?",
-    a: "The AI Leverage Assessment is a one-hour interview per person, with your Leverage Map delivered within 5 business days. Coaching is three working sessions.",
+    a: "The Best-Return Business Case takes a one-hour interview per person and is delivered within 5 business days. Coaching is three working sessions.",
   },
   {
     q: "What kinds of businesses do you work with?",

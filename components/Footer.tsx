@@ -27,7 +27,7 @@ export default function Footer() {
             </h2>
             <ul className="space-y-2">
               {[
-                { href: "/pricing#assess", label: "AI Leverage Assessment" },
+                { href: "/pricing#assess", label: "Best-Return Business Case" },
                 { href: "/pricing#enable", label: "AI Fluency Coaching" },
               ].map((link) => (
                 <li key={link.href}>

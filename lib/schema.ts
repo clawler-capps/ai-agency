@@ -86,7 +86,7 @@ const service = (name: string, anchor: string, price: object) => ({
 export const servicesSchema = {
   "@context": "https://schema.org",
   "@graph": [
-    service("AI Leverage Assessment", "assess", { price: 997 }),
+    service("Best-Return Business Case (AI assessment)", "assess", { price: 997 }),
     service("AI Fluency Coaching", "enable", { price: 1500 }),
   ],
 };

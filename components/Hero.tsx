@@ -131,7 +131,7 @@ export default function Hero() {
         <p data-rise className="mt-8 text-lg sm:text-xl text-muted font-light leading-relaxed max-w-2xl">
           That&apos;s how we work: build one system once and let it carry the load.
           Ready for the full hour? The{" "}
-          <strong className="font-semibold text-ink">AI Leverage Assessment</strong>{" "}
+          <strong className="font-semibold text-ink">Best-Return Business Case</strong>{" "}
           is $997 for one leader. {GUARANTEE}
         </p>
       </div>

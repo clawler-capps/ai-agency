@@ -44,7 +44,7 @@ const vendors = [
     sees: "Standard web traffic data (pages viewed, rough location, device). No cookies for analytics.",
     why: "Hosts this website and counts visits.",
   },
-  // TODO(tyler): add Stripe ("payment details when you buy the Assessment") once the Payment Link is live.
+  // TODO(tyler): add Stripe ("payment details when you buy the business case") once the Payment Link is live.
 ];
 
 // TODO(tyler): add back only once confirmed: "business AI plans only (no training on
@@ -109,7 +109,7 @@ export default function TrustPage() {
           <h2 data-rise className="text-2xl sm:text-3xl font-black text-ink tracking-tight mb-4">HIPAA</h2>
           <div data-rise-group className="space-y-4 text-muted leading-relaxed">
             <p>
-              We don&apos;t need patient records to find your best AI wins. The Assessment is
+              We don&apos;t need patient records to find your best AI wins. The assessment is
               a conversation about how your practice runs, and we ask you not to share
               protected health information (PHI) during it.
             </p>
@@ -227,7 +227,7 @@ export default function TrustPage() {
               </p>
             </div>
             <div>
-              <h3 className="font-bold text-ink mb-1">The AI Leverage Assessment</h3>
+              <h3 className="font-bold text-ink mb-1">The Best-Return Business Case</h3>
               <p>
                 $997 for one leader. {GUARANTEE} See our{" "}
                 <Link href="/pricing#assess" className="underline underline-offset-2 hover:text-accent-ink">pricing page</Link>.

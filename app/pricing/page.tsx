@@ -11,10 +11,10 @@ export const metadata: Metadata = pageMeta({
   path: "/pricing",
   title: "AI Coaching and Assessment Pricing | Sacramento AI Agency",
   description:
-    "Start with a $997 AI Leverage Assessment, then 1:1 AI coaching for Sacramento businesses and larger teams.",
+    "Start with a $997 Best-Return Business Case, an AI assessment, then 1:1 AI coaching for Sacramento businesses and larger teams.",
 });
 
-// ── The Leverage Map: what the assessment deliverable contains ────────────────
+// ── The Best-Return Business Case: what the assessment deliverable contains ───
 const planSections = [
   {
     number: "01",
@@ -72,7 +72,7 @@ const threeSs = [
     letter: "S3",
     name: "Systems",
     outcome:
-      "The repetitive parts run on their own, starting with the hours your Leverage Map flagged as worth the most.",
+      "The repetitive parts run on their own, starting with the hours your business case flagged as worth the most.",
     color: "border-accent/30 bg-accent/light",
     labelColor: "text-accent-ink",
   },
@@ -93,27 +93,27 @@ export default function PricingPage() {
             <span className="text-accent">Enable.</span>
           </h1>
           <p className="text-lg text-muted max-w-xl leading-relaxed">
-            Every engagement starts with the <strong className="text-ink">$997 AI Leverage
-            Assessment</strong>. Each rung
+            Every engagement starts with the <strong className="text-ink">$997 Best-Return
+            Business Case</strong>. Each rung
             after that is only recommended once the scoreboard shows it will pay for itself.
           </p>
         </div>
       </section>
 
-      {/* Assess: AI Leverage Assessment */}
+      {/* Assess: Best-Return Business Case */}
       <section id="assessment" data-section="Assessment" className="section-padding bg-cream section-divider">
         <div className="max-w-3xl mx-auto">
           <PricingCard showBookingButton={true} />
         </div>
       </section>
 
-      {/* Inside Your Leverage Map */}
-      <section id="leverage-map" data-section="Your Leverage Map" className="section-padding bg-paper section-divider">
+      {/* Inside your Best-Return Business Case */}
+      <section id="leverage-map" data-section="Your business case" className="section-padding bg-paper section-divider">
         <div className="max-w-5xl mx-auto">
           <div data-rise-group className="mb-12">
             <p className="eyebrow mb-3">What You Receive</p>
             <h2 className="text-3xl sm:text-4xl font-black text-ink tracking-tight">
-              Inside Your Leverage Map
+              Inside your Best-Return Business Case
             </h2>
             <p className="mt-4 text-muted text-sm max-w-xl">
               A per-person plan ranked by payoff, biggest first. It's built from your
@@ -200,7 +200,7 @@ export default function PricingPage() {
           </h2>
           <p className="text-muted mb-8 leading-relaxed">
             Book a free 20-min call. We&apos;ll listen to how your team works, ask a few
-            questions, and tell you honestly whether the Assessment makes sense right now.
+            questions, and tell you honestly whether a business case makes sense right now.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <BookingLink

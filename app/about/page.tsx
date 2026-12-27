@@ -48,7 +48,7 @@ const skills = [
 const howWeWork = [
   {
     title: "Start with your week",
-    body: "Every engagement starts with the AI Leverage Assessment: a one-hour conversation about how you work, then a ranked plan with hours and dollars on each item.",
+    body: "Every engagement starts with the Best-Return Business Case: a one-hour conversation about how you work, then a ranked plan with hours and dollars on each item.",
   },
   {
     title: "Your people build it",

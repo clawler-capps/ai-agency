@@ -5,14 +5,14 @@ import { ASSESSMENT_CHECKOUT_URL, GUARANTEE } from "@/lib/site";
 const tiers = [
   {
     number: "Assess",
-    name: "AI Leverage Assessment",
+    name: "Best-Return Business Case",
     price: "$997",
     priceNote: "for one leader",
     tagline:
       "Know your best AI moves before you commit to anything. Each one is ranked, priced, and backed by real numbers.",
     highlights: [
       "Finds the few places AI will make a real difference for your business, whether that's an off-the-shelf tool, a custom build, or a setup in the AI assistant you already use",
-      "Your Leverage Map: a ranked to-do list of what to automate first, what it costs, and what it's worth per year",
+      "Your business case: a ranked to-do list of what to automate first, what it costs, and what it's worth per year",
       GUARANTEE,
       "We write down what each fix should save you, then check the real number after it's built",
     ],
@@ -54,7 +54,7 @@ export default function ServiceTiers() {
             Assess → Enable
           </h2>
           <p className="mt-4 text-lg text-muted max-w-xl">
-            Every engagement starts with the AI Leverage Assessment. Each rung after
+            Every engagement starts with the Best-Return Business Case. Each rung after
             that is only recommended once the scoreboard shows it will pay for itself.
           </p>
         </div>
@@ -89,11 +89,11 @@ export default function ServiceTiers() {
                   <BookingLink
                     location="tiers-assess-buy"
                     magnetic
-                    label="Book the Assessment"
+                    label="Book your business case"
                     href={ASSESSMENT_CHECKOUT_URL}
                     className={`inline-flex items-center justify-center w-full py-3 rounded-xl text-sm font-semibold transition-colors ${tier.ctaColor}`}
                   >
-                    Book the Assessment →
+                    Book your business case →
                   </BookingLink>
                   <BookingLink
                     location="tiers-assess-call"

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Sacramento AI Agency | AI Coaching & Assessments",
   description:
-    "AI Leverage Assessments and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
+    "The Best-Return Business Case (an AI assessment) and 1:1 AI coaching for Sacramento businesses and larger teams, measured in hours you get back.",
 };
 
 export default function RootLayout({
